@@ -53,7 +53,6 @@ public class Opt3CarResultOptimizer(IMainResultEstimator mainResultEstimator) : 
         }
     }
 
-    // a, b, c - edges
 
     private double CheckAllVariants(MainResult mainResult, CarResult carResult, int aStart, int bStart, int cStart, double currentEstimation)
     {

@@ -4,7 +4,6 @@ public class SequentialPathOptimizerCommand(List<IPathOptimizerCommand> commands
 {
     public void Do(CarPath path, int aStart, int bStart, int cStart)
     {
-        // ReSharper disable once ForCanBeConvertedToForeach
         for (var i = 0; i < commands.Count; i++)
             commands[i].Do(path, aStart, bStart, cStart);
     }

@@ -10,7 +10,6 @@ public class AlternativePointsMainResultOptimizer(IMainResultEstimator mainResul
         
         foreach (var currentAlternativePoints in mainData.AlternativePoints!.AllCorteges)
         {
-            // У групі лишається рівно одна точка; останню не видаляємо ніколи, незалежно від штрафів.
             while (currentAlternativePoints.Count(id => GetContainingPath(mainResult, id).car != null) > 1)
             {
                 var minEstimation = double.MaxValue;
@@ -45,7 +44,6 @@ public class AlternativePointsMainResultOptimizer(IMainResultEstimator mainResul
         } 
     }
 
-    // Замінює обрану точку групи на іншу альтернативу на тому ж місці, якщо вистачає місткості й оцінка зменшується.
     private void TrySwapToBetterAlternative(MainResult mainResult, HashSet<int> group)
     {
         var chosenId = group.FirstOrDefault(id => GetContainingPath(mainResult, id).car != null);

@@ -28,7 +28,6 @@ public static class RoadNetworkBuilder
             yield return geo;
     }
 
-    // openSource викликається двічі: перший прохід збирає дороги й обмеження, другий — координати вузлів.
     public static RoadNetwork Build(Func<IEnumerable<OsmGeo>> openSource, IProgress<string>? progress = null)
     {
         progress?.Report("Читання доріг і заборон поворотів...");
@@ -59,7 +58,6 @@ public static class RoadNetworkBuilder
 
         foreach (var restriction in restrictions)
         {
-            // Вузол обмеження має бути перехрестям, щоб ділянки доріг закінчувалися в ньому.
             var index = Array.BinarySearch(nodeIds, restriction.ViaNode);
             if (index >= 0) nodeUses[index] = byte.MaxValue;
         }
@@ -134,7 +132,6 @@ public static class RoadNetworkBuilder
         return ParseResult.Parsed;
     }
 
-    // Повертає відсортовані унікальні id вузлів доріг і кількість їх використань (з обмеженням у 255).
     private static (long[] Ids, byte[] Uses) CollectNodes(List<RawWay> ways)
     {
         var all = new long[ways.Sum(way => way.Nodes.Length)];
@@ -254,7 +251,6 @@ public static class RoadNetworkBuilder
             {
                 var index = Array.BinarySearch(nodeIds, nodeId);
 
-                // Вузол поза витягом розриває дорогу.
                 if (index < 0 || !hasCoordinates[index])
                 {
                     segment.Clear();

@@ -29,7 +29,6 @@ public partial class MainWindow : Window, IDisposable
 
         ScenarioButton.Click += (_, _) => new ScenarioWindow().Show(this);
 
-        // Раніше завантажений OSM підхоплюється автоматично; без файлу кнопка завантаження у «Вхідні дані» підсвічується зеленим.
         Opened += async (_, _) =>
         {
             if (RoadNetworkLoader.IsOsmFilePresent) await RoadNetworkLoader.LoadAsync(this, download: false);
@@ -38,7 +37,6 @@ public partial class MainWindow : Window, IDisposable
         Closed += (_, _) => Dispose();
     }
 
-    // Розрахунок за сценарієм, складеним у вікні «Вхідні дані».
     public void LoadScenarioData(MainData mainData) => _reactionHandler.LoadMainData(mainData, "Сценарій");
 
     public MainData? CurrentData => _reactionHandler.CurrentData;

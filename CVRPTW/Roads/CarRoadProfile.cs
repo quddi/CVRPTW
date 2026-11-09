@@ -10,9 +10,6 @@ public enum RoadDirection
     Backward
 }
 
-/// <summary>
-/// Правила доступності доріг для автомобіля. Умовні обмеження (за часом, типом авто) ігноруються.
-/// </summary>
 public static class CarRoadProfile
 {
     private static readonly HashSet<string> DrivableHighways =
@@ -61,7 +58,6 @@ public static class CarRoadProfile
         return impliedOneway ? RoadDirection.Forward : RoadDirection.Both;
     }
 
-    // Важливість дороги для малювання на малих масштабах: 0 — траси, 1 — районні, 2 — решта.
     public static byte GetRank(TagsCollectionBase tags)
     {
         tags.TryGetValue("highway", out var highway);
@@ -74,7 +70,6 @@ public static class CarRoadProfile
         };
     }
 
-    // Обмеження, що не стосується автомобілів («except=motorcar» тощо), пропускаємо.
     public static bool AppliesToCars(TagsCollectionBase tags) =>
         !tags.TryGetValue("except", out var except) ||
         !except.Split(';', StringSplitOptions.TrimEntries).Intersect(CarVehicleClasses).Any();

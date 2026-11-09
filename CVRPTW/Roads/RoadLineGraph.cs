@@ -1,20 +1,13 @@
 namespace CVRPTW;
 
-/// <summary>
-/// Граф M1 зі специфікації: вершини — напрямлені ребра дорожньої мережі (номер вершини = номер ребра),
-/// а перехід e → f існує, якщо ребро f виходить із кінця e і поворот e → f не заборонений.
-/// Вага переходу дорівнює довжині ребра e, тому для вершини вага зберігається в <see cref="RoadNetwork.EdgeLength"/>.
-/// </summary>
 public class RoadLineGraph
 {
-    // Переходи вершини v: Targets[Offsets[v] .. Offsets[v + 1]).
     public required int[] Offsets { get; init; }
 
     public required int[] Targets { get; init; }
 
     public required RoadNetwork Network { get; init; }
 
-    // Ребра, що виходять з вершини дорожньої мережі n: NodeOutEdges[NodeOutStart[n] .. NodeOutStart[n + 1]).
     public required int[] NodeOutStart { get; init; }
 
     public required int[] NodeOutEdges { get; init; }
@@ -27,7 +20,6 @@ public class RoadLineGraph
     {
         var edgeCount = network.EdgeCount;
 
-        // Ребра, що виходять з кожної вершини дорожньої мережі (CSR за початком ребра).
         var outStart = new int[network.NodeCount + 1];
         foreach (var node in network.EdgeFrom) outStart[node + 1]++;
         for (var i = 0; i < network.NodeCount; i++) outStart[i + 1] += outStart[i];
@@ -55,14 +47,8 @@ public class RoadLineGraph
         return new RoadLineGraph { Offsets = offsets, Targets = targets.ToArray(), Network = network, NodeOutStart = outStart, NodeOutEdges = outEdges };
     }
 
-    /// <summary>
-    /// Вершини найбільшої сильно зв'язної компоненти: з будь-якої можна доїхати до будь-якої з урахуванням
-    /// односторонніх доріг і заборонених поворотів. Точки поза нею (острівці доріг, глухі односторонні ділянки)
-    /// недосяжні з основної мережі, тому прив'язувати точки слід лише сюди.
-    /// </summary>
     public bool[] GetLargestStronglyConnectedComponent()
     {
-        // Ітеративний алгоритм Тар'яна: рекурсія на мільйонах вершин переповнила б стек.
         var count = VertexCount;
         var order = new int[count];
         var low = new int[count];

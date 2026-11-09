@@ -37,7 +37,6 @@ public class MainParser : StreamDataParser<MainData>
 
     private SectionParseResult ParseSection(MainData mainData, StreamReader streamReader, DataParserParameters parserParameters)
     {
-        //var title = streamReader.ReadLine()!;
 
         var result = new SectionParseResult { EndReached = false };
         

@@ -41,7 +41,6 @@ public partial class ScenarioWindow : Window
         {
             _map.TilesEnabled = TilesCheckBox.IsChecked == true;
 
-            // Без плиток карту дають лише дороги з OSM.
             if (TilesCheckBox.IsChecked != true) RoadsCheckBox.IsChecked = true;
 
             AttributionBorder.IsVisible = TilesCheckBox.IsChecked == true;
@@ -148,7 +147,6 @@ public partial class ScenarioWindow : Window
         UpdateOsmButton();
     }
 
-    // Зелена кнопка підказує, що файлу OSM ще немає й його треба завантажити.
     private void UpdateOsmButton()
     {
         if (RoadNetworkLoader.IsOsmFilePresent)
@@ -300,7 +298,6 @@ public partial class ScenarioWindow : Window
             (unreachable > 0 ? $"\nНедосяжних пар точок: {unreachable} (їх буде враховано штрафом)." : string.Empty));
     }
 
-    // Будує по дорогах шлях між кожною парою сусідніх точок маршрутів поточного розв'язку й малює їх на карті.
     private async void RoutesButtonClickHandler(object? sender, RoutedEventArgs e)
     {
         if (Owner is not MainWindow { CurrentData: { } data, CurrentResult: { } mainResult }) 

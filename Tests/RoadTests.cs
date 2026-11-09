@@ -5,14 +5,6 @@ using Xunit;
 
 namespace Tests;
 
-// Мініатюрна дорожня мережа (координати в градусах), усі дороги двосторонні:
-//
-//   D(2) ----- E(5) ---- F(6)      A(1)=(50.000, 30.000)  B(2)=(50.000, 30.001)  C(3)=(50.000, 30.002)
-//    |          |         |        D(4)=(50.002, 30.000)  E(5)=(50.001, 30.001)  F(6)=(50.001, 30.002)
-//    A -------- B ------- C
-//
-// Дороги: A–B, B–C, D–E–F, A–D, B–E, C–F; окремо лежить ізольована дорога G–H далеко від решти.
-// У вузлах A, C, D, F степінь 2, у B і E — 3, у G і H — 1. Ребер 16 (8 ділянок × 2 напрями), переходів Σ степінь² = 36.
 public class RoadTests
 {
     private const double R = 6371000;
@@ -36,7 +28,6 @@ public class RoadTests
         var network = BuildNetwork(withRestriction: true);
         var graph = RoadLineGraph.Build(network);
 
-        // Заборона «з A–B у B–E» прибирає рівно один перехід.
         Assert.Equal(1, network.RestrictionsApplied);
         Assert.Equal(1, network.ForbiddenTurns.Length);
         Assert.Equal(35, graph.TransitionCount);
@@ -51,13 +42,11 @@ public class RoadTests
         var restricted = CreateCalculator(withRestriction: true).Calculate(points);
 
         var direct = Meters(50.000, 30.000, 50.000, 30.001) + Meters(50.000, 30.001, 50.001, 30.001);
-        // Без заборони A → B → E; із забороною повороту B → E з боку A: A → B → C → F → E.
         var detour = Meters(50.000, 30.000, 50.000, 30.002) + Meters(50.000, 30.002, 50.001, 30.002) + Meters(50.001, 30.002, 50.001, 30.001);
 
         Assert.Equal(direct, free.Values[0, 1]!.Value, 0.2);
         Assert.Equal(detour, restricted.Values[0, 1]!.Value, 0.2);
         Assert.Equal(0, free.Values[1, 1]!.Value, 0.001);
-        // Зворотний напрям E → B → A заборона не зачіпає (поворот з B–E у A–B дозволений).
         Assert.Equal(direct, restricted.Values[1, 0]!.Value, 0.2);
     }
 
@@ -68,7 +57,6 @@ public class RoadTests
 
         var matrix = CreateCalculator(withRestriction: false).Calculate(points);
 
-        // Півребра A–B плюс півребра B–C = 0,001° довготи.
         Assert.Equal(Meters(50.000, 30.0005, 50.000, 30.0015), matrix.Values[0, 1]!.Value, 0.2);
     }
 
@@ -97,7 +85,6 @@ public class RoadTests
         Assert.Equal(A.Longitude, path.Longitudes[0], 6);
         Assert.Equal(E.Latitude, path.Latitudes[^1], 6);
         Assert.Equal(E.Longitude, path.Longitudes[^1], 6);
-        // Об'їзд через C і F: шлях проходить через C.
         Assert.Contains(path.Longitudes.Zip(path.Latitudes), p => Math.Abs(p.First - 30.002) < 1e-6 && Math.Abs(p.Second - 50.000) < 1e-6);
     }
 

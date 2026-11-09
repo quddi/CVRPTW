@@ -1,12 +1,7 @@
 namespace CVRPTW;
 
-/// <summary>
-/// Перетворює сценарій на дані для оптимізаторів: рахує дорожню матрицю відстаней (метри) і час переїзду (секунди,
-/// відстань / середня швидкість). Одиниці часу й штрафів такі самі, як у парсері файлів вводу.
-/// </summary>
 public static class ScenarioMainDataBuilder
 {
-    // Ідентифікатор складу: від'ємний, як вимагає Id.IsDepoId().
     public const int DepotId = -1;
 
     private const double MetersPerKilometer = 1000;
@@ -86,7 +81,6 @@ public static class ScenarioMainDataBuilder
         else mainData.PointsByIds.Add(point.Id, point);
     }
 
-    // Для недосяжної пари час 0: такий перехід усе одно рахується штрафом недосяжності й робить розв'язок недопустимим.
     private static Times BuildTimes(RoadDistanceMatrix roadMatrix, MainData mainData, double averageSpeedKmh)
     {
         var times = new Times();

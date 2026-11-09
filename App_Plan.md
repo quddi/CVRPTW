@@ -17,7 +17,7 @@
 
 | Тема | Рішення |
 |---|---|
-| Платформа | Avalonia (`VisualizationApplication.Avalonia`). WPF-проєкт не розвиваємо. |
+| Платформа | Avalonia (`VisualizationApplication.Avalonia`). |
 | Джерело даних | Єдиний вхід: файл `.osm.pbf` України, що завантажується кнопкою. Інших джерел графа (TSV тощо) немає. |
 | Реалізація графа | Самостійно на C#. MATLAB-специфікація (`Преобразование графа.docx`) задає алгоритм, а її приклад стає автотестом. |
 | Склад | Один. |
@@ -94,7 +94,7 @@
 
 ### Етап 0. Аудит (виконано)
 
-Результати в [Stage0_Audit.md](Stage0_Audit.md): виправлено `CanTranspose` у `PointTransposeMainResultOptimizer`, видалено `GetNearestPointId`. Збірку ще не перевірено.
+Виправлено `CanTranspose` у `PointTransposeMainResultOptimizer`, видалено `GetNearestPointId`.
 
 Що лишається з аудиту та має бути вирішено до етапу 6:
 
@@ -163,7 +163,7 @@
 
 ### Етап 6. Інтеграція з розрахунком CVRPTW (виконано)
 
-- Підключення дорожньої матриці до `ByDistanceMainResultEstimator` і жадібних побудов. Штраф за недосяжне ребро `UnreachablePenalty` і лічильник `UnreachableEdgesCount` (рішення з [Stage0_Audit.md](Stage0_Audit.md), п. 4).
+- Підключення дорожньої матриці до `ByDistanceMainResultEstimator` і жадібних побудов. Штраф за недосяжне ребро `UnreachablePenalty` і лічильник `UnreachableEdgesCount`.
 - Щільне сховище `Distances` замість трьох вкладених `Dictionary`.
 - Вибір джерела відстаней у `VisualizationApplication.Avalonia/MainWindowReactionHandler.cs`.
 

@@ -7,7 +7,6 @@ using CVRPTW.Computing.Estimators.Time;
 
 namespace Tests;
 
-// Світ із трьох точок: склад (-1), клієнти 1 і 2. Кожен перехід — 1000 м і 100 с; усі штрафи тут — за секунду.
 public class EstimationTests
 {
     private const int Depot = -1;
@@ -23,7 +22,6 @@ public class EstimationTests
 
         var end = new SimpleTimeEstimator(data).Estimate(path, car);
 
-        // Прибуття в 1: 100, очікування до 500, обслуговування 60 → виїзд 560; прибуття в 2: 660, обслуговування 30 → 690; склад: 790.
         Assert.Equal([0, 100, 660, 790], path.Select(visit => visit.VisitTime));
         Assert.Equal(790, end);
     }
@@ -41,7 +39,6 @@ public class EstimationTests
 
         var estimation = CreateEstimator(data).Estimate(CreateResult(car, 1, 2));
 
-        // Відстань 3000 + очікування в 1 (500 − 100) × 0.1 + запізнення в 2 (660 − 600) × 0.5.
         Assert.Equal(3000 + 40 + 30, estimation, 6);
     }
 
@@ -54,7 +51,6 @@ public class EstimationTests
 
         var estimation = CreateEstimator(data).Estimate(CreateResult(car, 1, 2));
 
-        // Повернення на склад о 300, зміна до 250: 50 с × 2.
         Assert.Equal(3000 + 100, estimation, 6);
     }
 
@@ -67,7 +63,6 @@ public class EstimationTests
         var served = estimator.Estimate(CreateResult(car, 1, 2));
         var partial = estimator.Estimate(CreateResult(car, 1));
 
-        // Штраф за необслуженого: макс. відстань 1000 × (3 точки + 1).
         Assert.Equal(2000 + 4000, partial, 6);
         Assert.True(partial > served);
     }
@@ -180,7 +175,6 @@ public class EstimationTests
 
         var total = CreateEstimator(data).Estimate(result);
 
-        // Відстань 3000 + запізнення в 2 (200 − 100) × 0.5.
         Assert.Equal(3050, result.Results[car].Estimation, 6);
         Assert.Equal(total, result.Results[car].Estimation, 6);
     }
@@ -242,8 +236,6 @@ public class EstimationTests
     [Fact]
     public void InsertUnserved_FreesCapacityBySwappingToLighterAlternative()
     {
-        // Близька альтернатива 1 з попитом 8 займає авто (місткість 10), і обов'язковий клієнт 3 (попит 4) не вміщається;
-        // легша альтернатива 2 (попит 2) дозволяє обслужити обох.
         var (data, car) = CreateWorld(3);
         data.AlternativePoints = new AlternativePoints();
         data.AlternativePoints.AddAlternativePoints(1, 2);
@@ -267,8 +259,6 @@ public class EstimationTests
     [Fact]
     public void InsertUnserved_DoesNotTradeUnservedForUnreachableEdge()
     {
-        // 1 → склад близько, але склад → 1 і 1 ↔ 2 недосяжні: вставка 1 після 2 зняла б штраф за необслуженого
-        // і додала б штраф за недосяжний перехід 2 → 1 тієї самої величини, а дорога 2 → склад замінилась би на 1 → склад.
         var (data, car) = CreateWorld();
         data.Distances = new Distances(3);
         SetDistanceBothWays(data, 0, 2, 1000);
@@ -313,7 +303,6 @@ public class EstimationTests
         for (var i = 0; i < pointsCount; i++)
         for (var j = 0; j < pointsCount; j++)
         {
-            // Діагональ є в реальній матриці (з нулями): порожній маршрут склад → склад звертається до неї.
             data.Distances.AddDistance(Constants.DefaultMatrixId, i, j, i == j ? 0 : 1000);
             data.Times.AddTime(Constants.DefaultMatrixId, i, j, i == j ? 0 : 100);
         }

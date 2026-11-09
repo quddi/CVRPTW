@@ -8,20 +8,16 @@ using SkiaSharp;
 
 namespace VisualizationApplication.Avalonia.Map;
 
-/// <summary>Малює лише ті дороги, що потрапили у видиму область.</summary>
 public class RoadsPlottable : IPlottable
 {
     private bool _tooManyEdges;
 
     public RoadNetwork? Network { get; set; }
 
-    // Індекси від найдетальнішого до найгрубішого (лише важливі дороги); малюється перший, що не надто великий.
     public IReadOnlyList<RoadSpatialIndex> Levels { get; set; } = Array.Empty<RoadSpatialIndex>();
 
-    // Більше кандидатів не малюємо: користувач має збільшити масштаб.
     public int MaxCandidateEdges { get; set; } = 300_000;
 
-    // Режим поверх плиток карти: лише детальні дороги при близькому масштабі, напівпрозорим кольором.
     public bool OverlayMode { get; set; }
 
     private const int OverlayMaxEdges = 40_000;
@@ -67,7 +63,6 @@ public class RoadsPlottable : IPlottable
 
         foreach (var edge in index.QueryEdges(minLatE7, minLonE7, maxLatE7, maxLonE7))
         {
-            // Двосторонню дорогу малюємо один раз.
             if (Network.EdgeReverse[edge] is var reverse and >= 0 && reverse < edge) continue;
 
             var hasPrevious = false;

@@ -10,14 +10,12 @@ public class Scenario
 
     public double AverageSpeedKmh { get; set; } = Constants.DefaultAverageSpeedKmh;
 
-    // Точка далі за цю відстань від дороги вважається особливою.
     public double SnapThresholdMeters { get; set; } = Constants.DefaultSnapThresholdMeters;
 
     public List<ScenarioClient> Clients { get; set; } = new();
 
     public List<ScenarioCar> Cars { get; set; } = new();
 
-    // Кожна група містить Id клієнтів, що є альтернативами один одному.
     public List<List<int>> AlternativeGroups { get; set; } = new();
 
     public List<string> Validate()

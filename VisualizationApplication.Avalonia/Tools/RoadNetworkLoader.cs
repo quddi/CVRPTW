@@ -19,28 +19,18 @@ public static class RoadNetworkLoader
 
     private static readonly string OsmPath = Path.Combine(DataDirectory, "osm", OsmFileName);
 
-    // Чи є на диску раніше завантажений файл OSM.
     public static bool IsOsmFilePresent => File.Exists(OsmPath);
 
-    // Дорожня мережа, завантажена останньою; null, доки користувач не завантажив OSM.
     public static RoadNetwork? Current { get; private set; }
 
-    // Індекси від повного до грубого (лише траси); [0] придатний для пошуку найближчої дороги.
     public static RoadSpatialIndex[] CurrentIndexLevels { get; private set; } = [];
 
-    // Індекс лише по основній (сильно зв'язній) частині мережі: до нього прив'язуються точки сценарію.
     public static RoadSpatialIndex? CurrentSnapIndex { get; private set; }
 
-    // Граф M1 для розрахунку матриці відстаней.
     public static RoadLineGraph? CurrentLineGraph { get; private set; }
 
     public static event Action? Changed;
 
-    /// <summary>
-    /// Будує дорожню мережу з файлу OSM України. Із download = true спершу завантажує свіжий файл з інтернету
-    /// поверх наявного; якщо завантажити не вдалося, а старий файл є, використовується він.
-    /// З download = false використовується лише наявний файл (кеш графа, якщо файл не змінився).
-    /// </summary>
     public static async Task LoadAsync(Window owner, bool download = true)
     {
         var path = OsmPath;

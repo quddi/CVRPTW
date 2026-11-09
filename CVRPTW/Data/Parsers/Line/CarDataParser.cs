@@ -2,13 +2,6 @@
 
 namespace CVRPTW;
 
-/*
- * id\capacity (* demand)\tw open\tw close\overload penalty\
- * (start point id; *; end point id)\-\driver overtime penalty\
- * can start late (-?)\max capacity (Ukraine only)\max capacity
- * penalty\тариф\max trip count (always 1)\wait between trips
- * (always 0)\-\-\-\-\-\-\-\-\-
- */
 public class CarDataParser : LineDataParser<Car>
 {
     public override Car Parse(string line, DataParserParameters dataParserParameters)

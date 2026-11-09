@@ -10,13 +10,8 @@ using SkiaSharp;
 
 namespace VisualizationApplication.Avalonia.Map;
 
-/// <summary>
-/// Підкладка з растрових плиток (схема z/x/y, веб-меркатор). Плитки завантажуються у фоні, кешуються на диску
-/// і в пам'яті; доки плитка не завантажена, показується більш груба плитка з пам'яті.
-/// </summary>
 public class TileLayer : IPlottable, IDisposable
 {
-    // Публічні плитки OSM: потрібні атрибуція й власний User-Agent, не більше двох одночасних завантажень.
     private const string UrlTemplate = "https://tile.openstreetmap.org/{0}/{1}/{2}.png";
     private const double WorldSize = 40075016.685578488;
     private const double Origin = WorldSize / 2;
@@ -51,10 +46,8 @@ public class TileLayer : IPlottable, IDisposable
 
     public IEnumerable<LegendItem> LegendItems => LegendItem.None;
 
-    // Масштаб екрана (Retina = 2): плитка займає 256 незалежних пікселів, а не 256 фізичних.
     public Func<double>? ScaleProvider { get; set; }
 
-    // Викликається з фонового потоку, коли з'явилась нова плитка й карту треба перемалювати.
     public event Action? TilesChanged;
 
     public AxisLimits GetAxisLimits() => AxisLimits.NoLimits;
@@ -76,7 +69,6 @@ public class TileLayer : IPlottable, IDisposable
 
         if ((toX - fromX + 1) * (toY - fromY + 1) > MaxTilesPerFrame) return;
 
-        // Спершу фіксуємо потрібні плитки, щоб завантаження не відкидало щойно запитані.
         var wanted = new HashSet<TileKey>();
 
         for (var x = fromX; x <= toX; x++)
@@ -96,7 +88,6 @@ public class TileLayer : IPlottable, IDisposable
             var topLeft = Axes.GetPixel(new Coordinates(left, top));
             var bottomRight = Axes.GetPixel(new Coordinates(left + tileMeters, top - tileMeters));
 
-            // Невелике перекриття прибирає шви між плитками.
             var destination = new SKRect(topLeft.X - 0.5f, topLeft.Y - 0.5f, bottomRight.X + 0.5f, bottomRight.Y + 0.5f);
 
             if (_memory.TryGetValue(key, out var image))
@@ -110,7 +101,6 @@ public class TileLayer : IPlottable, IDisposable
         }
     }
 
-    // Поки плитки немає, показуємо відповідну частину грубішої плитки.
     private void DrawFallback(SKCanvas canvas, TileKey key, SKRect destination, SKSamplingOptions sampling, SKPaint paint)
     {
         for (var level = 1; level <= MaxFallbackLevels && key.Zoom - level >= 0; level++)
@@ -151,7 +141,6 @@ public class TileLayer : IPlottable, IDisposable
 
                 try
                 {
-                    // Плитка, яку користувач уже проскролив, не потрібна.
                     if (!_wanted.Contains(key)) return;
 
                     bytes = await Http.GetByteArrayAsync(string.Format(UrlTemplate, key.Zoom, key.X, key.Y), _cancellation.Token);

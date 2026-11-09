@@ -2,12 +2,6 @@ using CVRPTW.Computing.Estimators;
 
 namespace CVRPTW.Computing.Optimizers;
 
-/// <summary>
-/// Вставляє необслужених клієнтів у найдешевшу позицію, де вистачає місткості. Для необслуженої групи альтернатив
-/// пробує кожного її члена. Якщо місця немає ніде, звільняє його заміною обраної точки іншої групи альтернатив
-/// на легшу. Зміна приймається, лише коли загальна оцінка (разом зі штрафом за необслужених) зменшується
-/// і не з'являються нові недосяжні переходи (їхній штраф дорівнює штрафу за необслуженого й інакше «обмінявся» б на нього).
-/// </summary>
 public class InsertUnservedMainResultOptimizer(IMainResultEstimator mainResultEstimator, MainData mainData) : MainResultOptimizer
 {
     private readonly record struct Insertion(double Estimation, Car? Car, int Index, int PointId);
@@ -22,7 +16,6 @@ public class InsertUnservedMainResultOptimizer(IMainResultEstimator mainResultEs
             TryServe(mainResult, candidates);
     }
 
-    // Кожен елемент — клієнт або група альтернатив (будь-який із членів закриває вимогу), що не обслуговується.
     private List<int[]> GetUnservedUnits(MainResult mainResult)
     {
         var served = mainResult.Results.Values
@@ -48,7 +41,6 @@ public class InsertUnservedMainResultOptimizer(IMainResultEstimator mainResultEs
         var best = FindBestInsertion(mainResult, candidates, unreachable);
         Replacement? bestReplacement = null;
 
-        // Звільняємо місце: замінюємо обрану точку групи альтернатив на легшу й дивимось, чи вдається вставити клієнта.
         foreach (var (car, index, lighterId) in GetLighterReplacements(mainResult))
         {
             var path = mainResult.Results[car].Path;
@@ -77,7 +69,6 @@ public class InsertUnservedMainResultOptimizer(IMainResultEstimator mainResultEs
         mainResultEstimator.Estimate(mainResult);
     }
 
-    // Найкраща вставка одного з кандидатів у поточний стан; Car == null, якщо вставити ніде.
     private Insertion FindBestInsertion(MainResult mainResult, int[] candidates, int maxUnreachable)
     {
         var best = new Insertion(double.MaxValue, null, 0, 0);
@@ -107,7 +98,6 @@ public class InsertUnservedMainResultOptimizer(IMainResultEstimator mainResultEs
         return best;
     }
 
-    // Обрані точки груп альтернатив, для яких є легша необрана альтернатива: (авто, позиція в шляху, id легшої).
     private IEnumerable<(Car Car, int Index, int LighterId)> GetLighterReplacements(MainResult mainResult)
     {
         if (mainData.AlternativePoints == null) yield break;

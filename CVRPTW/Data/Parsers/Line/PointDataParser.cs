@@ -2,12 +2,6 @@
 
 namespace CVRPTW;
 
-/*
- * comps - unic position index\id\latitude\longitude\demand\[open tw\
- * close tw у хвилинах від початку доби (можуть бути + tw)]\service time (хвилини)\
- * -\late penalty - штраф за одну хвилину запізнення, додається до цільової
- * функції\wait штраф\-\-\-\-
- */
 public class PointDataParser : LineDataParser<Point>
 {
     public override Point Parse(string line, DataParserParameters dataParserParameters)

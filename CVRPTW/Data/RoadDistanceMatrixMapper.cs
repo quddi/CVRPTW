@@ -22,7 +22,6 @@ public static class RoadDistanceMatrixMapper
             {
                 var distance = roadMatrix.Values[i, j];
 
-                // Недосяжний перехід не записується, щоб TryGetDistance повернув false.
                 if (distance is null) continue;
 
                 if (!double.IsFinite(distance.Value) || distance.Value < 0)

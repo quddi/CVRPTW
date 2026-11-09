@@ -14,7 +14,6 @@ public class SimpleTimeEstimator(MainData mainData) : ITimeEstimator
 
             path[i] = path[i] with { VisitTime = timeSum };
 
-            // VisitTime лишається часом прибуття (за ним рахуються штрафи); очікування й обслуговування зсувають лише виїзд.
             if (firstPoint.TimeWindow is { } window && timeSum < window.Start)
                 timeSum = window.Start;
 

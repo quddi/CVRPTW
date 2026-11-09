@@ -6,8 +6,6 @@ public static class OsmDownloader
 {
     private static readonly TimeSpan ReportInterval = TimeSpan.FromMilliseconds(250);
 
-    // Завантажує файл у тимчасовий .part і лише після повного завантаження замінює ним destination,
-    // тож збій посеред завантаження не псує наявний файл. onProgress: (отримано байтів, усього байтів або null).
     public static async Task DownloadAsync(string url, string destination, Action<long, long?>? onProgress = null,
         CancellationToken cancellationToken = default)
     {

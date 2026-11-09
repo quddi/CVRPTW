@@ -1,22 +1,13 @@
 namespace CVRPTW;
 
-/// <summary>Точка для матриці: ідентифікатор і координати, поставлені користувачем.</summary>
 public readonly record struct RoadMatrixPoint(int Id, double Latitude, double Longitude);
 
-/// <summary>
-/// Метод M2: прив'язує точки до найближчих ребер і рахує матрицю відстаней у метрах найкоротшими шляхами
-/// в графі M1. Точка всередині ребра не розрізає граф: початок шляху — залишок ребра, кінець — частка ребра
-/// до точки, тому заборонені повороти на ребрах діють так само, як у M1. Відстань від поставленої точки
-/// до дороги в матрицю не входить. Недосяжна пара — null.
-/// </summary>
 public class RoadMatrixCalculator(RoadLineGraph graph, RoadSpatialIndex index)
 {
-    // Точка ближче за цю відстань до кінця ребра вважається такою, що стоїть на перехресті.
     private const double NodeToleranceMeters = 0.001;
 
     private readonly RoadNetwork _network = graph.Network;
 
-    // Позиція точки на напрямленому ребрі: частка довжини ребра від його початку.
     private readonly record struct Position(int Edge, double Fraction);
 
     public RoadDistanceMatrix Calculate(IReadOnlyList<RoadMatrixPoint> points, int maxDegreeOfParallelism = 0)
@@ -34,7 +25,6 @@ public class RoadMatrixCalculator(RoadLineGraph graph, RoadSpatialIndex index)
             snapDistances[i] = snap.DistanceMeters;
         }
 
-        // Вершини, у яких закінчується прибуття до цілей: вершина → (ціль, позиція).
         var arrivals = new Dictionary<int, List<(int Target, double Fraction)>>();
 
         for (var j = 0; j < count; j++)
@@ -70,7 +60,6 @@ public class RoadMatrixCalculator(RoadLineGraph graph, RoadSpatialIndex index)
         };
     }
 
-    // Позиція на ребрі та, якщо дорога двостороння, на зворотному ребрі.
     private Position[] GetPositions(RoadSnap snap)
     {
         var reverse = _network.EdgeReverse[snap.Edge];
@@ -102,28 +91,24 @@ public class RoadMatrixCalculator(RoadLineGraph graph, RoadSpatialIndex index)
             queue.Enqueue(vertex, value);
         }
 
-        // Старт: доїхати до кінця ребра, на якому стоїть точка, і перейти на дозволені наступні ребра.
         foreach (var start in positions[source])
         {
             var rest = (1 - start.Fraction) * _network.EdgeLength[start.Edge];
 
             if (rest < NodeToleranceMeters)
             {
-                // Точка стоїть на перехресті: напрямку приїзду немає, тож виїзд на будь-яке ребро дозволений.
                 var node = _network.EdgeTo[start.Edge];
 
                 for (var i = graph.NodeOutStart[node]; i < graph.NodeOutStart[node + 1]; i++) Relax(graph.NodeOutEdges[i], 0);
             }
             else
             {
-                // Точка на початку ребра (однобічна дорога): ребро можна починати одразу.
                 if (start.Fraction * _network.EdgeLength[start.Edge] < NodeToleranceMeters) Relax(start.Edge, 0);
 
                 for (var i = graph.Offsets[start.Edge]; i < graph.Offsets[start.Edge + 1]; i++)
                     Relax(graph.Targets[i], rest);
             }
 
-            // Ціль попереду на тому самому ребрі: їдемо прямо без виїзду на перехрестя.
             foreach (var target in Enumerable.Range(0, count))
             foreach (var end in positions[target])
                 if (end.Edge == start.Edge && end.Fraction >= start.Fraction)
@@ -162,10 +147,6 @@ public class RoadMatrixCalculator(RoadLineGraph graph, RoadSpatialIndex index)
     private readonly object _pathLock = new();
     private PathBuffers? _pathBuffers;
 
-    /// <summary>
-    /// Метод M3: найкоротший шлях між двома точками з геометрією доріг. Довжина збігається зі значенням матриці.
-    /// Повертає null, якщо шляху немає.
-    /// </summary>
     public RoadPath? FindPath(RoadMatrixPoint from, RoadMatrixPoint to)
     {
         if (!index.TryFindNearest(from.Latitude, from.Longitude, out var fromSnap) ||
@@ -285,7 +266,6 @@ public class RoadMatrixCalculator(RoadLineGraph graph, RoadSpatialIndex index)
         }
     }
 
-    // Додає частину геометрії ребра між частками довжини from і to (від початку ребра).
     private void AppendEdge(int edge, double from, double to, List<double> latitudes, List<double> longitudes)
     {
         var first = _network.EdgeGeometryStart[edge];
@@ -307,7 +287,6 @@ public class RoadMatrixCalculator(RoadLineGraph graph, RoadSpatialIndex index)
 
             if (segmentEnd <= from || segmentStart >= to) continue;
 
-            // Кінці відрізка, обрізані до діапазону [from, to].
             var a = Math.Max(from, segmentStart);
             var b = Math.Min(to, segmentEnd);
 

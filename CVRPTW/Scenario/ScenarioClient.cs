@@ -10,14 +10,12 @@ public class ScenarioClient
 
     public double Demand { get; set; } = Constants.MissingPointDemand;
 
-    // Хвилини від початку доби, як у файлах вводу.
     public double TimeWindowStart { get; set; }
 
     public double TimeWindowEnd { get; set; } = Constants.MinutesInDay;
 
     public int ServiceTime { get; set; }
 
-    // Штрафи за одну хвилину, як у файлах вводу.
     public int LatePenalty { get; set; }
 
     public int WaitPenalty { get; set; }

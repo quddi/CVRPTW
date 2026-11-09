@@ -4,10 +4,6 @@ using CVRPTW;
 
 namespace Benchmarks.Cases;
 
-/// <summary>
-/// Дорожня матриця (M2) і шляхи (M3) на реальній мережі OSM України: файл і кеш графа беруться з тієї самої папки,
-/// що й у застосунку (~/Library/Application Support/CVRPTW). Точки випадкові, не далі 300 м від дороги.
-/// </summary>
 [SimpleJob(warmupCount: 0, iterationCount: 3, invocationCount: 1)]
 public class RoadMatrixBenchmark : BenchmarkBase
 {
@@ -47,7 +43,6 @@ public class RoadMatrixBenchmark : BenchmarkBase
     [Benchmark]
     public RoadDistanceMatrix MatrixM2() => _calculator.Calculate(_points);
 
-    // Шляхи між сусідніми точками жадібного маршруту (найближчий сусід): відрізки, що малює «Маршрути на карті».
     [Benchmark]
     public int PathsM3()
     {

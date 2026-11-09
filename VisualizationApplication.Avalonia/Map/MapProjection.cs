@@ -2,7 +2,6 @@ using System;
 
 namespace VisualizationApplication.Avalonia.Map;
 
-/// <summary>Веб-меркатор у метрах: форма карти збігається з картами OSM, а одиниці осей однакові.</summary>
 public static class MapProjection
 {
     private const double EarthRadius = 6378137;

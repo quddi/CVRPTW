@@ -12,7 +12,6 @@ using ScottPlot;
 using VisualizationApplication.Avalonia.Other;
 using VisualizationApplication.Avalonia.Tools;
 
-// ReSharper disable CoVariantArrayConversion
 
 namespace VisualizationApplication.Avalonia;
 
@@ -31,7 +30,6 @@ public class MainWindowReactionHandler : IDisposable
 
     public event Action<string>? FileLoaded;
 
-    // Поточні дані й результат (після оптимізації вони оновлюються в тих самих об'єктах).
     public MainData? CurrentData => _mainData;
 
     public MainResult? CurrentResult => _mainResult;
@@ -115,7 +113,6 @@ public class MainWindowReactionHandler : IDisposable
         LoadMainData(mainData, fileName);
     }
 
-    // Джерело даних — файл вводу або сценарій з карти: далі розрахунок однаковий.
     public void LoadMainData(MainData mainData, string title)
     {
         _resetHandler.ResetAll(_mainResult, _optimizers);
@@ -221,7 +218,6 @@ public class MainWindowReactionHandler : IDisposable
         }
     }
 
-    // Клієнти, яких немає в жодному маршруті (не вмістились у авто або недосяжні).
     private string GetUnservedText()
     {
         var unserved = _mainData!.CountUnserved(_mainResult!);

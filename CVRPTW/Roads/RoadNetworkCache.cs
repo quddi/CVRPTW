@@ -2,14 +2,10 @@ using System.Runtime.InteropServices;
 
 namespace CVRPTW;
 
-/// <summary>
-/// Бінарний кеш дорожньої мережі поруч із розбором .osm.pbf: повторне завантаження незмінного файлу не перечитує OSM.
-/// </summary>
 public static class RoadNetworkCache
 {
     private const string Magic = "CVRPTWRN";
 
-    // Збільшувати при зміні профілю доріг або формату, щоб старі кеші відкидалися.
     private const int FormatVersion = 2;
 
     public static RoadNetwork LoadOrBuild(string pbfPath, string cacheDirectory, IProgress<string>? progress = null)

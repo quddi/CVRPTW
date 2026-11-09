@@ -15,13 +15,10 @@ namespace VisualizationApplication.Avalonia.Map;
 
 public record MapClick(double Latitude, double Longitude, ScenarioClient? NearbyClient);
 
-/// <summary>Маршрут для показу на карті: полілінія по дорогах.</summary>
 public record MapRoute(Color Color, double[] Latitudes, double[] Longitudes);
 
-/// <summary>Карта сценарію: дороги, склад, клієнти й особливі точки (надто далекі від дороги).</summary>
 public class ScenarioMap : IDisposable
 {
-    // Зсув вказівника, до якого натискання ще вважається кліком, а не перетягуванням.
     private const double ClickTolerance = 5;
     private const double PickRadius = 12;
     private const int MaxLabeledClients = 300;
@@ -48,7 +45,6 @@ public class ScenarioMap : IDisposable
 
         _tiles = new TileLayer(tileDirectory) { ScaleProvider = () => plotControl.DisplayScale };
 
-        // Нові плитки надходять потоком: перемальовуємо не частіше за раз на 120 мс.
         _tilesRedrawTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(120) };
         _tilesRedrawTimer.Tick += (_, _) =>
         {
@@ -78,10 +74,8 @@ public class ScenarioMap : IDisposable
 
     public double SnapThresholdMeters { get; set; } = Constants.DefaultSnapThresholdMeters;
 
-    // Скільки точок (склад і клієнти) лежать далі за поріг від найближчої дороги; оновлюється в Refresh.
     public int SpecialPointsCount { get; private set; }
 
-    // Підкладка з плиток OSM; дороги з OSM тоді малюються поверх лише при близькому масштабі.
     public bool TilesEnabled
     {
         get => _tiles.IsVisible;
@@ -97,8 +91,6 @@ public class ScenarioMap : IDisposable
 
     public event Action<bool>? TooManyRoadsChanged;
 
-    // levels[0] — повний індекс, далі грубіші рівні для малювання на малих масштабах;
-    // snapIndex — індекс основної мережі для прив'язки точок (без нього використовується levels[0]).
     public void SetRoads(RoadNetwork? network, IReadOnlyList<RoadSpatialIndex>? levels, RoadSpatialIndex? snapIndex = null)
     {
         _roads.Network = network;
@@ -147,7 +139,6 @@ public class ScenarioMap : IDisposable
         _plotControl.Refresh();
     }
 
-    // Показує маршрути поверх карти; порожній список їх прибирає.
     public void SetRoutes(IReadOnlyList<MapRoute> routes)
     {
         var plot = _plotControl.Plot;
@@ -164,11 +155,9 @@ public class ScenarioMap : IDisposable
             _routes.Add(line);
         }
 
-        // Склад і клієнти малюються поверх маршрутів.
         Refresh();
     }
 
-    // Показує всі точки сценарію; без точок — усю дорожню мережу.
     public void ZoomToAll()
     {
         var points = Clients.Select(client => (client.Latitude, client.Longitude)).ToList();
@@ -178,7 +167,6 @@ public class ScenarioMap : IDisposable
         else ZoomTo(points);
     }
 
-    // Вміщує всю завантажену дорожню мережу у вікно карти.
     public void ZoomToNetwork()
     {
         if (_roads.Network == null) return;
@@ -197,7 +185,6 @@ public class ScenarioMap : IDisposable
         var bottom = mapPoints.Min(point => point.Y);
         var top = mapPoints.Max(point => point.Y);
 
-        // Мінімальний розмір області (≈1 км), щоб одна точка не збільшувалася до нескінченності.
         var padding = Math.Max(Math.Max(right - left, top - bottom) * 0.1, 500);
 
         left -= padding;
@@ -205,7 +192,6 @@ public class ScenarioMap : IDisposable
         bottom -= padding;
         top += padding;
 
-        // Правило квадратних одиниць зберігає ширину, тому підганяємо межі під пропорції вікна карти самі.
         var viewAspect = _plotControl.Bounds.Height > 0 ? _plotControl.Bounds.Width / _plotControl.Bounds.Height : 0;
 
         if (viewAspect > 0)
@@ -240,7 +226,6 @@ public class ScenarioMap : IDisposable
         return marker;
     }
 
-    // Для точки, що далі за поріг від дороги, показуємо позицію на дорозі, яка йде в розрахунок.
     private void AddSnap(double latitude, double longitude)
     {
         if (_index == null || !_index.TryFindNearest(latitude, longitude, out var snap) || snap.DistanceMeters <= SnapThresholdMeters)

@@ -1,9 +1,5 @@
 namespace CVRPTW;
 
-/// <summary>
-/// Рівномірна сітка ребер для вибору доріг у межах видимої області та пошуку найближчої дороги до точки.
-/// Безпечна для виклику з різних потоків.
-/// </summary>
 public class RoadSpatialIndex
 {
     private const double MetersPerDegree = 111_320;
@@ -15,10 +11,6 @@ public class RoadSpatialIndex
     private readonly int _minCellX, _maxCellX, _minCellY, _maxCellY;
     private int _stamp;
 
-    /// <param name="network">Дорожня мережа.</param>
-    /// <param name="maxRank">До індексу потрапляють лише ребра з важливістю не більше цієї (2 — усі дороги).</param>
-    /// <param name="cellSize">Розмір комірки в 1e-7 градуса; 100 000 ≈ 1,1 км по широті.</param>
-    /// <param name="edgeMask">Якщо задано, до індексу потрапляють лише ребра з true.</param>
     public RoadSpatialIndex(RoadNetwork network, int maxRank = 2, int cellSize = 100_000, bool[]? edgeMask = null)
     {
         _network = network;
@@ -60,8 +52,6 @@ public class RoadSpatialIndex
 
     private static long GetKey(int cellX, int cellY) => ((long)cellX << 32) | (uint)cellY;
 
-    // Скільки ребер (з повторами) лежить у комірках області; дешевша оцінка перед QueryEdges.
-    // Підрахунок зупиняється, щойно перевищено limit, тож перевірка «надто багато» лишається швидкою.
     public int EstimateEdgeCount(int minLat, int minLon, int maxLat, int maxLon, int limit = int.MaxValue)
     {
         var count = 0;
@@ -152,7 +142,6 @@ public class RoadSpatialIndex
                     }
                 }
 
-                // Комірки наступного кільця лежать щонайменше на ring комірок від точки.
                 if (best <= ring * minCellMeters) break;
             }
         }
@@ -181,7 +170,6 @@ public class RoadSpatialIndex
 
         for (var i = _network.EdgeGeometryStart[edge]; i + 1 < _network.EdgeGeometryStart[edge + 1]; i++)
         {
-            // Координати відрізка в метрах відносно точки (рівнопроміжна проєкція достатня для малих відстаней).
             var ax = (_network.GeometryLongitudes[i] / scale - longitude) * metersPerLon;
             var ay = (_network.GeometryLatitudes[i] / scale - latitude) * MetersPerDegree;
             var bx = (_network.GeometryLongitudes[i + 1] / scale - longitude) * metersPerLon;
@@ -211,7 +199,6 @@ public class RoadSpatialIndex
         return true;
     }
 
-    // Частка довжини ребра до знайденої позиції: сума відрізків геометрії до неї, поділена на довжину всієї геометрії.
     private RoadSnap WithFraction(int edge, int segment, double t, RoadSnap found)
     {
         double before = 0, total = 0;

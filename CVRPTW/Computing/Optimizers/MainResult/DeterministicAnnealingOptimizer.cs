@@ -208,7 +208,6 @@ public class DeterministicAnnealingOptimizer : MainResultOptimizer
 
         var sourceIndex = validSourceIndices[_random.Next(validSourceIndices.Count)];
         var point = sourcePath.TakeAt(sourceIndex);
-        // Після вилучення з того ж шляху його довжина зменшилась: індекс Count зробив би точку кінцевою.
         var targetIndex = _random.Next(1, targetPath.Count);
         
         targetPath.Insert(targetIndex, point);

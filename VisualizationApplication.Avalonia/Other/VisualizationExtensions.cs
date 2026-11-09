@@ -12,7 +12,6 @@ public static class VisualizationExtensions
         return new ScottPlot.Coordinates(coordinates.Latitude, coordinates.Longitude);
     }
 
-    // work отримує IProgress<string> (повідомлення) і IProgress<double?> (частка виконаного 0..1 або null).
     public static async Task<T?> StartAsProgress<T>(Window? owner, string message, Func<IProgress<string>, IProgress<double?>, Task<T>> work)
     {
         var progressWindow = new ProgressWindow

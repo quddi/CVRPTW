@@ -30,7 +30,6 @@ public class MainData
         return id.IsDepoId() ? DepoPointsByIds[id] : PointsByIds[id];
     }
 
-    // Група альтернатив рахується за одного клієнта: необслугованою вона вважається, лише якщо в маршрутах немає жодної її точки.
     public int CountUnserved(MainResult mainResult)
     {
         var served = mainResult.Results.Values
@@ -46,7 +45,6 @@ public class MainData
         return unserved;
     }
 
-    // Поточне завантаження авто за його маршрутом (а не за станом початкової побудови).
     public double GetLoad(CarResult carResult)
     {
         return carResult.Path
@@ -55,7 +53,6 @@ public class MainData
             .Sum(id => PointsByIds[id].Demand);
     }
 
-    // Сумарне перевищення місткості по всіх авто; 0 — усі авто в межах місткості.
     public double GetExcessLoad(MainResult mainResult)
     {
         var excess = 0d;
