@@ -8,9 +8,17 @@
             <Button x:Name="NewButton" Content="Новий" Margin="0,0,8,0"/>
             <Button x:Name="LoadButton" Content="Відкрити сценарій" Margin="0,0,8,0"/>
             <Button x:Name="SaveButton" Content="Зберегти сценарій" Margin="0,0,24,0"/>
-            <Button x:Name="LoadOsmButton" Content="Завантажити OSM" Margin="0,0,24,0"/>
-            <Button x:Name="CalculateButton" Content="Розрахувати"/>
+            <Button x:Name="LoadOsmButton" Content="Завантажити OSM" Margin="0,0,24,0" ToolTip.ShowOnDisabled="True"/>
+            <Button x:Name="CalculateButton" Content="Розрахувати" ToolTip.ShowOnDisabled="True"/>
         </WrapPanel>
+
+        <Border x:Name="LoadingBanner" DockPanel.Dock="Top" IsVisible="False" Margin="0,0,0,10" Padding="12,8" CornerRadius="4" Background="#FFF4CE">
+            <StackPanel Spacing="6">
+                <TextBlock Text="Завантажується дорожня мережа. Розрахунок і оновлення OSM недоступні, поки це не завершиться; сценарій можна вводити вже зараз." Foreground="#5C4400" TextWrapping="Wrap"/>
+                <TextBlock x:Name="LoadingTextBlock" Foreground="#5C4400"/>
+                <ProgressBar x:Name="LoadingProgressBar" Minimum="0" Maximum="1" IsIndeterminate="True"/>
+            </StackPanel>
+        </Border>
 
         <TextBlock x:Name="StatusTextBlock" DockPanel.Dock="Bottom" Margin="0,10,0,0" TextWrapping="Wrap"/>
 

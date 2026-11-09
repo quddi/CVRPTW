@@ -74,11 +74,15 @@ public partial class MainWindow : Window
         ZoomButton.Click += (_, _) => _map.ZoomToAll();
         ZoomNetworkButton.Click += (_, _) => _map.ZoomToNetwork();
 
-        UpdateOsmButton();
+        UpdateLoadingState();
         RoadNetworkLoader.Changed += RoadsChangedHandler;
+        RoadNetworkLoader.StateChanged += UpdateLoadingState;
+        RoadNetworkLoader.ProgressChanged += UpdateLoadingProgress;
         Closed += (_, _) =>
         {
             RoadNetworkLoader.Changed -= RoadsChangedHandler;
+            RoadNetworkLoader.StateChanged -= UpdateLoadingState;
+            RoadNetworkLoader.ProgressChanged -= UpdateLoadingProgress;
             _map.Dispose();
         };
 
@@ -168,12 +172,23 @@ public partial class MainWindow : Window
         InvalidateResult();
         RefreshMap();
         _map.ZoomToAll();
-        UpdateOsmButton();
     }
 
-    private void UpdateOsmButton()
+    private void UpdateLoadingState()
     {
-        if (RoadNetworkLoader.IsOsmFilePresent)
+        var loading = RoadNetworkLoader.IsLoading;
+
+        LoadingBanner.IsVisible = loading;
+        CalculateButton.IsEnabled = !loading;
+        LoadOsmButton.IsEnabled = !loading;
+        ToolTip.SetTip(CalculateButton, loading ? "Недоступно, поки завантажується дорожня мережа" : null);
+
+        if (loading)
+        {
+            ToolTip.SetTip(LoadOsmButton, "Недоступно, поки завантажується дорожня мережа");
+            UpdateLoadingProgress();
+        }
+        else if (RoadNetworkLoader.IsOsmFilePresent)
         {
             LoadOsmButton.ClearValue(TemplatedControl.BackgroundProperty);
             LoadOsmButton.ClearValue(TemplatedControl.ForegroundProperty);
@@ -184,6 +199,21 @@ public partial class MainWindow : Window
             LoadOsmButton.Background = Brushes.SeaGreen;
             LoadOsmButton.Foreground = Brushes.White;
             ToolTip.SetTip(LoadOsmButton, "Файл OSM ще не завантажено");
+        }
+    }
+
+    private void UpdateLoadingProgress()
+    {
+        LoadingTextBlock.Text = RoadNetworkLoader.StatusMessage;
+
+        if (RoadNetworkLoader.Fraction is { } fraction)
+        {
+            LoadingProgressBar.IsIndeterminate = false;
+            LoadingProgressBar.Value = fraction;
+        }
+        else
+        {
+            LoadingProgressBar.IsIndeterminate = true;
         }
     }
 
