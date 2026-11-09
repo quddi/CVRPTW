@@ -1,13 +1,9 @@
 using CVRPTW.Computing.Optimizers;
-using ScottPlot;
 
 namespace VisualizationApplication.Avalonia.Other;
 
 public static class VisualizationConstants
 {
-    public static readonly Color DefaultPointsColor = new("#41B0FFFF");
-    public static readonly Color DepoPointFillColor = new("#FF6666FF");
-    
     public static readonly DeterministicAnnealingConfig DeterministicAnnealingConfig = new()
     {
         InitialTemperature = 5000,

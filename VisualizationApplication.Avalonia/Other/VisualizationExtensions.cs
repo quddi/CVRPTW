@@ -7,11 +7,6 @@ namespace VisualizationApplication.Avalonia.Other;
 
 public static class VisualizationExtensions
 {
-    public static ScottPlot.Coordinates ToScottCoordinates(this CVRPTW.Coordinates coordinates)
-    {
-        return new ScottPlot.Coordinates(coordinates.Latitude, coordinates.Longitude);
-    }
-
     public static async Task<T?> StartAsProgress<T>(Window? owner, string message, Func<IProgress<string>, IProgress<double?>, Task<T>> work)
     {
         var progressWindow = new ProgressWindow
