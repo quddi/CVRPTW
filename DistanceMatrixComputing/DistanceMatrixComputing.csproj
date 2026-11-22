@@ -13,4 +13,8 @@
       <PackageReference Include="SharpMetal" Version="1.1.0" />
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\CVRPTW\CVRPTW.csproj" />
+    </ItemGroup>
+
 </Project>

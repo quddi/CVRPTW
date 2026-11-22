@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -9,6 +10,7 @@ using CVRPTW.Computing;
 using CVRPTW.Computing.Estimators;
 using CVRPTW.Computing.Estimators.Time;
 using CVRPTW.Computing.Optimizers;
+using DistanceMatrixComputing.Roads;
 using VisualizationApplication.Avalonia.Map;
 using VisualizationApplication.Avalonia.Other;
 using VisualizationApplication.Avalonia.Tools;
@@ -18,6 +20,7 @@ namespace VisualizationApplication.Avalonia;
 public partial class MainWindow
 {
     private const int AllCarsIndex = 0;
+    private const int GpuMatrixMethodIndex = 1;
 
     private readonly Dictionary<int, ScottPlot.Color> _carColors = new();
     private MainData? _mainData;
@@ -27,6 +30,8 @@ public partial class MainWindow
     private List<CarRoute> _routes = [];
     private int _unreachablePairs;
     private bool _suspendResultView;
+    private GpuRoadMatrixCalculator? _gpuCalculator;
+    private RoadSpatialIndex? _gpuSnapIndex;
 
     private record CarRoute(CarResult Result, MapRoute? Route, double Meters, int MissingLegs);
 
@@ -44,17 +49,26 @@ public partial class MainWindow
             return;
         }
 
-        var calculator = new RoadMatrixCalculator(lineGraph, snapIndex);
+        var useGpu = MatrixMethodComboBox.SelectedIndex == GpuMatrixMethodIndex;
 
         var result = await VisualizationExtensions.StartAsProgress(this, "Розрахунок дорожньої матриці...", _ =>
         {
             try
             {
-                return (Data: ScenarioMainDataBuilder.Build(scenario, calculator), Error: (string?)null);
+                IRoadMatrixCalculator calculator = useGpu ? GetGpuCalculator(lineGraph, snapIndex) : new RoadMatrixCalculator(lineGraph, snapIndex);
+                var stopwatch = Stopwatch.StartNew();
+                var data = ScenarioMainDataBuilder.Build(scenario, calculator);
+                var method = calculator is GpuRoadMatrixCalculator gpu ? $"GPU ({gpu.DeviceName})" : "CPU";
+
+                return (Data: (MainData?)data, Error: (string?)null, Info: $"Матриця: {method}, {stopwatch.Elapsed.TotalSeconds:F2} с.");
             }
             catch (ArgumentException exception)
             {
-                return (Data: null, Error: exception.Message);
+                return (Data: null, Error: exception.Message, Info: "");
+            }
+            catch (Exception exception) when (useGpu)
+            {
+                return (Data: null, Error: $"GPU недоступний: {exception.Message}", Info: "");
             }
         });
 
@@ -73,7 +87,7 @@ public partial class MainWindow
         FillOptimizerComboBox();
         OptimizeButton.IsEnabled = true;
         MainTabs.SelectedIndex = ResultTabIndex;
-        StatusTextBlock.Text = "Початковий розв'язок побудовано.";
+        StatusTextBlock.Text = $"Початковий розв'язок побудовано. {result.Info}";
 
         await ShowRoutesAsync();
     }
@@ -103,6 +117,18 @@ public partial class MainWindow
         StatusTextBlock.Text = $"Оптимізація виконана: {optimizer.Name}.";
 
         await ShowRoutesAsync();
+    }
+
+    private GpuRoadMatrixCalculator GetGpuCalculator(RoadLineGraph lineGraph, RoadSpatialIndex snapIndex)
+    {
+        if (_gpuCalculator != null && ReferenceEquals(_gpuSnapIndex, snapIndex)) return _gpuCalculator;
+
+        _gpuCalculator?.Dispose();
+        _gpuCalculator = null;
+        _gpuCalculator = new GpuRoadMatrixCalculator(lineGraph, snapIndex);
+        _gpuSnapIndex = snapIndex;
+
+        return _gpuCalculator;
     }
 
     private void SetUpSolvers(MainData mainData)

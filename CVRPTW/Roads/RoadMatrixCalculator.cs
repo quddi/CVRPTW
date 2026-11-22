@@ -2,28 +2,29 @@ namespace CVRPTW;
 
 public readonly record struct RoadMatrixPoint(int Id, double Latitude, double Longitude);
 
-public class RoadMatrixCalculator(RoadLineGraph graph, RoadSpatialIndex index)
+public readonly record struct RoadEdgePosition(int Edge, double Fraction);
+
+public interface IRoadMatrixCalculator
+{
+    RoadDistanceMatrix Calculate(IReadOnlyList<RoadMatrixPoint> points);
+}
+
+public class RoadMatrixCalculator(RoadLineGraph graph, RoadSpatialIndex index) : IRoadMatrixCalculator
 {
     private const double NodeToleranceMeters = 0.001;
 
     private readonly RoadNetwork _network = graph.Network;
 
-    private readonly record struct Position(int Edge, double Fraction);
+    public RoadLineGraph Graph => graph;
 
-    public RoadDistanceMatrix Calculate(IReadOnlyList<RoadMatrixPoint> points, int maxDegreeOfParallelism = 0)
+    public int MaxDegreeOfParallelism { get; init; }
+
+    public bool EarlyStop { get; init; } = true;
+
+    public RoadDistanceMatrix Calculate(IReadOnlyList<RoadMatrixPoint> points)
     {
         var count = points.Count;
-        var positions = new Position[count][];
-        var snapDistances = new double[count];
-
-        for (var i = 0; i < count; i++)
-        {
-            if (!index.TryFindNearest(points[i].Latitude, points[i].Longitude, out var snap))
-                throw new InvalidOperationException($"No road found for point {points[i].Id}.");
-
-            positions[i] = GetPositions(snap);
-            snapDistances[i] = snap.DistanceMeters;
-        }
+        var positions = SnapPoints(points);
 
         var arrivals = new Dictionary<int, List<(int Target, double Fraction)>>();
 
@@ -36,7 +37,7 @@ public class RoadMatrixCalculator(RoadLineGraph graph, RoadSpatialIndex index)
         }
 
         var values = new double?[count, count];
-        var threads = maxDegreeOfParallelism > 0 ? maxDegreeOfParallelism : Environment.ProcessorCount;
+        var threads = MaxDegreeOfParallelism > 0 ? MaxDegreeOfParallelism : Environment.ProcessorCount;
         using var buffers = new ThreadLocal<SearchBuffers>(() => new SearchBuffers(graph.VertexCount));
 
         Parallel.For(0, count, new ParallelOptions { MaxDegreeOfParallelism = threads }, source =>
@@ -46,30 +47,74 @@ public class RoadMatrixCalculator(RoadLineGraph graph, RoadSpatialIndex index)
             for (var target = 0; target < count; target++) values[source, target] = row[target];
         });
 
-        return new RoadDistanceMatrix
-        {
-            PointIds = points.Select(point => point.Id).ToArray(),
-            Values = values,
-            Metadata = new RoadDistanceMetadata
-            {
-                Source = "OSM",
-                Criterion = "distance, meters",
-                Profile = "car",
-                RetrievedAt = DateTime.UtcNow
-            }
-        };
+        return CreateMatrix(points, values);
     }
 
-    private Position[] GetPositions(RoadSnap snap)
+    public RoadEdgePosition[][] SnapPoints(IReadOnlyList<RoadMatrixPoint> points)
+    {
+        var positions = new RoadEdgePosition[points.Count][];
+
+        for (var i = 0; i < points.Count; i++)
+        {
+            if (!index.TryFindNearest(points[i].Latitude, points[i].Longitude, out var snap))
+                throw new InvalidOperationException($"No road found for point {points[i].Id}.");
+
+            positions[i] = GetPositions(snap);
+        }
+
+        return positions;
+    }
+
+    public void SeedSource(RoadEdgePosition[] starts, RoadEdgePosition[][] positions, double[] best, Action<int, double> relax)
+    {
+        foreach (var start in starts)
+        {
+            var rest = (1 - start.Fraction) * _network.EdgeLength[start.Edge];
+
+            if (rest < NodeToleranceMeters)
+            {
+                var node = _network.EdgeTo[start.Edge];
+
+                for (var i = graph.NodeOutStart[node]; i < graph.NodeOutStart[node + 1]; i++) relax(graph.NodeOutEdges[i], 0);
+            }
+            else
+            {
+                if (start.Fraction * _network.EdgeLength[start.Edge] < NodeToleranceMeters) relax(start.Edge, 0);
+
+                for (var i = graph.Offsets[start.Edge]; i < graph.Offsets[start.Edge + 1]; i++)
+                    relax(graph.Targets[i], rest);
+            }
+
+            for (var target = 0; target < positions.Length; target++)
+            foreach (var end in positions[target])
+                if (end.Edge == start.Edge && end.Fraction >= start.Fraction)
+                    best[target] = Math.Min(best[target], (end.Fraction - start.Fraction) * _network.EdgeLength[start.Edge]);
+        }
+    }
+
+    public static RoadDistanceMatrix CreateMatrix(IReadOnlyList<RoadMatrixPoint> points, double?[,] values) => new()
+    {
+        PointIds = points.Select(point => point.Id).ToArray(),
+        Values = values,
+        Metadata = new RoadDistanceMetadata
+        {
+            Source = "OSM",
+            Criterion = "distance, meters",
+            Profile = "car",
+            RetrievedAt = DateTime.UtcNow
+        }
+    };
+
+    private RoadEdgePosition[] GetPositions(RoadSnap snap)
     {
         var reverse = _network.EdgeReverse[snap.Edge];
 
         return reverse < 0
-            ? [new Position(snap.Edge, snap.Fraction)]
-            : [new Position(snap.Edge, snap.Fraction), new Position(reverse, 1 - snap.Fraction)];
+            ? [new RoadEdgePosition(snap.Edge, snap.Fraction)]
+            : [new RoadEdgePosition(snap.Edge, snap.Fraction), new RoadEdgePosition(reverse, 1 - snap.Fraction)];
     }
 
-    private double?[] FindDistances(int source, Position[][] positions, Dictionary<int, List<(int Target, double Fraction)>> arrivals, SearchBuffers buffers)
+    private double?[] FindDistances(int source, RoadEdgePosition[][] positions, Dictionary<int, List<(int Target, double Fraction)>> arrivals, SearchBuffers buffers)
     {
         var count = positions.Length;
         var best = new double[count];
@@ -82,42 +127,18 @@ public class RoadMatrixCalculator(RoadLineGraph graph, RoadSpatialIndex index)
         var queue = buffers.Queue;
         queue.Clear();
 
-        void Relax(int vertex, double value)
+        SeedSource(positions[source], positions, best, (vertex, value) =>
         {
             if (seen[vertex] == stamp && distance[vertex] <= value) return;
 
             seen[vertex] = stamp;
             distance[vertex] = value;
             queue.Enqueue(vertex, value);
-        }
-
-        foreach (var start in positions[source])
-        {
-            var rest = (1 - start.Fraction) * _network.EdgeLength[start.Edge];
-
-            if (rest < NodeToleranceMeters)
-            {
-                var node = _network.EdgeTo[start.Edge];
-
-                for (var i = graph.NodeOutStart[node]; i < graph.NodeOutStart[node + 1]; i++) Relax(graph.NodeOutEdges[i], 0);
-            }
-            else
-            {
-                if (start.Fraction * _network.EdgeLength[start.Edge] < NodeToleranceMeters) Relax(start.Edge, 0);
-
-                for (var i = graph.Offsets[start.Edge]; i < graph.Offsets[start.Edge + 1]; i++)
-                    Relax(graph.Targets[i], rest);
-            }
-
-            foreach (var target in Enumerable.Range(0, count))
-            foreach (var end in positions[target])
-                if (end.Edge == start.Edge && end.Fraction >= start.Fraction)
-                    best[target] = Math.Min(best[target], (end.Fraction - start.Fraction) * _network.EdgeLength[start.Edge]);
-        }
+        });
 
         var unsettledVertices = arrivals.Count;
 
-        while (unsettledVertices > 0 && queue.TryDequeue(out var vertex, out var value))
+        while ((unsettledVertices > 0 || !EarlyStop) && queue.TryDequeue(out var vertex, out var value))
         {
             if (settled[vertex] == stamp || value > distance[vertex]) continue;
 
@@ -134,7 +155,14 @@ public class RoadMatrixCalculator(RoadLineGraph graph, RoadSpatialIndex index)
             for (var i = graph.Offsets[vertex]; i < graph.Offsets[vertex + 1]; i++)
             {
                 var next = graph.Targets[i];
-                if (settled[next] != stamp) Relax(next, value + _network.EdgeLength[vertex]);
+                if (settled[next] == stamp) continue;
+
+                var candidate = value + _network.EdgeLength[vertex];
+                if (seen[next] == stamp && distance[next] <= candidate) continue;
+
+                seen[next] = stamp;
+                distance[next] = candidate;
+                queue.Enqueue(next, candidate);
             }
         }
 

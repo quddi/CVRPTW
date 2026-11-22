@@ -84,6 +84,7 @@ public partial class MainWindow : Window
             RoadNetworkLoader.StateChanged -= UpdateLoadingState;
             RoadNetworkLoader.ProgressChanged -= UpdateLoadingProgress;
             _map.Dispose();
+            _gpuCalculator?.Dispose();
         };
 
         NewButton.Click += (_, _) => ShowScenario(new Scenario(), "Створено порожній сценарій.", DefaultTitle);

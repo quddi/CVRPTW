@@ -7,7 +7,7 @@ public static class ScenarioMainDataBuilder
     private const double MetersPerKilometer = 1000;
     private const double SecondsPerHour = 3600;
 
-    public static MainData Build(Scenario scenario, RoadMatrixCalculator calculator)
+    public static MainData Build(Scenario scenario, IRoadMatrixCalculator calculator)
     {
         var errors = scenario.Validate();
         if (scenario.Depot == null) errors.Add("Не задано склад.");

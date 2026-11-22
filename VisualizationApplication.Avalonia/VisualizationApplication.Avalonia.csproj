@@ -21,5 +21,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CVRPTW\CVRPTW.csproj" />
+    <ProjectReference Include="..\DistanceMatrixComputing\DistanceMatrixComputing.csproj" />
   </ItemGroup>
 </Project>

@@ -63,6 +63,11 @@
                         <TextBox x:Name="AverageSpeedTextBox" Width="150" HorizontalAlignment="Left"/>
                         <TextBlock Text="Поріг відстані до дороги, м (далі — особлива точка)" Margin="0,10,0,0" TextWrapping="Wrap"/>
                         <TextBox x:Name="SnapThresholdTextBox" Width="150" HorizontalAlignment="Left"/>
+                        <TextBlock Text="Обчислення матриці відстаней" Margin="0,10,0,0"/>
+                        <ComboBox x:Name="MatrixMethodComboBox" Width="250" SelectedIndex="0">
+                            <ComboBoxItem Content="CPU (Дейкстра)"/>
+                            <ComboBoxItem Content="GPU (near-far)"/>
+                        </ComboBox>
                         <TextBlock Text="Групи альтернативних клієнтів (Id через кому, групи через «;», напр. 1,2,3; 4,5)" Margin="0,10,0,0" TextWrapping="Wrap" MaxWidth="420"/>
                         <TextBox x:Name="AlternativeGroupsTextBox" Width="420"/>
                     </StackPanel>
