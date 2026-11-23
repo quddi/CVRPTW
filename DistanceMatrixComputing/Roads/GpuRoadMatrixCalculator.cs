@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using CVRPTW;
-using DistanceMatrixComputing.Gpu;
 
 namespace DistanceMatrixComputing.Roads;
 

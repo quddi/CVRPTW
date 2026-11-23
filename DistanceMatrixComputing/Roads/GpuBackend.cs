@@ -1,4 +1,4 @@
-namespace DistanceMatrixComputing.Gpu;
+namespace DistanceMatrixComputing.Roads;
 
 public enum GpuBackend
 {
