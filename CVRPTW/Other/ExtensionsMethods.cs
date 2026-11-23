@@ -299,7 +299,7 @@ public static class ExtensionsMethods
                 new PointTransposeMainResultOptimizer(mainResultEstimator, mainData),
                 new OrOptCarResultOptimizer(mainResultEstimator)
             ], 
-            mainResultEstimator, false);
+            false);
     }
 
     public static CompositeMainResultOptimizer GetAlternativeOptimizer(IMainResultEstimator mainResultEstimator, MainData mainData)
@@ -313,7 +313,7 @@ public static class ExtensionsMethods
                 new SwapCarResultOptimizer(mainResultEstimator),
                 new OrOptCarResultOptimizer(mainResultEstimator)
             ], 
-            mainResultEstimator, false);
+            false);
     }
 
     public static CompositeMainResultOptimizer GetAlternativeAdvancedOptimizer(IMainResultEstimator mainResultEstimator, MainData mainData)
@@ -327,7 +327,7 @@ public static class ExtensionsMethods
                 new SwapCarResultOptimizer(mainResultEstimator),
                 new OrOptCarResultOptimizer(mainResultEstimator)
             ], 
-            mainResultEstimator, false);
+            false);
     }
 
     public static CompositeMainResultOptimizer GetBaseAdvancedOptimizer(IMainResultEstimator mainResultEstimator, MainData mainData)
@@ -341,6 +341,6 @@ public static class ExtensionsMethods
                 new PointTransposeMainResultOptimizer(mainResultEstimator, mainData),
                 new OrOptCarResultOptimizer(mainResultEstimator)
             ], 
-            mainResultEstimator, false);
+            false);
     }
 }

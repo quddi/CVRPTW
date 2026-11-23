@@ -5,13 +5,13 @@ public class Car
 {
     public int Id { get; set; }
     
-    public List<int> Capacities { get; set; }
+    public List<int> Capacities { get; set; } = [];
     
-    public TimeWindow TimeWindow { get; set; }
+    public TimeWindow TimeWindow { get; set; } = new();
     
     public int OverloadPenalty { get; set; }
     
-    public List<PointVisitData> PointsDatas { get; set; }
+    public List<PointVisitData> PointsDatas { get; set; } = [];
     
     public double DriverOvertimePenalty { get; set; }
     

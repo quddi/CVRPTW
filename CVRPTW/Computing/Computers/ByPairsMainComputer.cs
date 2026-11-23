@@ -12,7 +12,7 @@ public abstract class ByPairsMainComputer(MainData mainData, IMainResultEstimato
 
         var mainResult = base.Compute();
         
-        mainResultEstimator.Estimate(mainResult);
+        _mainResultEstimator.Estimate(mainResult);
         
         return mainResult;
     }

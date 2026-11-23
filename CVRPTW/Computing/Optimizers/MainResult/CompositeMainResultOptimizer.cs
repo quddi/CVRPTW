@@ -2,7 +2,7 @@
 
 namespace CVRPTW.Computing.Optimizers;
 
-public class CompositeMainResultOptimizer(List<MainResultOptimizer> optimizers, IMainResultEstimator mainResultEstimator, bool report) : MainResultOptimizer
+public class CompositeMainResultOptimizer(List<MainResultOptimizer> optimizers, bool report) : MainResultOptimizer
 {
     public List<MainResultOptimizer> Optimizers { get; set; } = optimizers;
     

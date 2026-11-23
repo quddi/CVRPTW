@@ -70,13 +70,13 @@ public static class RoadNetworkBuilder
 
         foreach (var geo in openSource())
         {
-            if (geo is not Node { Id: not null, Latitude: not null, Longitude: not null } node) continue;
+            if (geo is not Node { Id: { } id, Latitude: { } latitude, Longitude: { } longitude }) continue;
 
-            var index = Array.BinarySearch(nodeIds, node.Id.Value);
+            var index = Array.BinarySearch(nodeIds, id);
             if (index < 0) continue;
 
-            latitudes[index] = (int)Math.Round(node.Latitude.Value * RoadNetwork.CoordinateScale);
-            longitudes[index] = (int)Math.Round(node.Longitude.Value * RoadNetwork.CoordinateScale);
+            latitudes[index] = (int)Math.Round(latitude * RoadNetwork.CoordinateScale);
+            longitudes[index] = (int)Math.Round(longitude * RoadNetwork.CoordinateScale);
             hasCoordinates[index] = true;
         }
 

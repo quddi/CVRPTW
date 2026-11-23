@@ -29,7 +29,7 @@ public class RoadTests
         var graph = RoadLineGraph.Build(network);
 
         Assert.Equal(1, network.RestrictionsApplied);
-        Assert.Equal(1, network.ForbiddenTurns.Length);
+        Assert.Single(network.ForbiddenTurns);
         Assert.Equal(35, graph.TransitionCount);
     }
 

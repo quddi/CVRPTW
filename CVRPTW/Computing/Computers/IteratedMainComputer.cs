@@ -4,6 +4,8 @@ namespace CVRPTW.Computing;
 
 public abstract class IteratedMainComputer(MainData mainData, IMainResultEstimator mainResultEstimator) : MainComputer(mainData)
 {
+    protected readonly IMainResultEstimator _mainResultEstimator = mainResultEstimator;
+
     public override MainResult Compute()
     {
         var result = new MainResult();
@@ -13,7 +15,7 @@ public abstract class IteratedMainComputer(MainData mainData, IMainResultEstimat
             result.Results.Add(car, GetCarResult(car));
         }
 
-        result.ReEstimateCost(mainResultEstimator);
+        result.ReEstimateCost(_mainResultEstimator);
         
         return result;
     }
