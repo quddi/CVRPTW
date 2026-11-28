@@ -1,0 +1,21 @@
+Infrastructure timings on Windows PC (Ryzen 9 5900HS, RTX 3060 Laptop), 2026-11-28, single run of a throwaway helper (not BenchmarkDotNet).
+Calls: RoadNetworkCache.LoadOrBuild, RoadLineGraph.Build, GetLargestStronglyConnectedComponent, new RoadSpatialIndex; plus a CPU vs GPU sanity check on Kyiv/100.
+Decimal comma comes from the uk-UA locale.
+
+PBF: 882 868 411 bytes; cache exists: False
+LoadOrBuild (first call): 90,99 s; peak working set 1,54 GB
+Cache load #1: 0,13 s
+Cache load #2: 0,13 s
+Cache load #3: 0,21 s
+Nodes 2 335 647, directed edges 5 696 903, forbidden turns 38 687, restrictions applied 34 881, unsupported 134
+Sum of directed edge lengths: 1 167 471 km
+Graph M1: 0,54 s; vertices 5 696 903, transitions 15 940 230
+Largest SCC: 0,43 s; 5 654 300 of 5 696 903
+Snap index (component): 4,23 s
+Snap index (full): 4,44 s
+CPU Kyiv/100: 0,98 s
+GPU backend Ilgpu, device NVIDIA GeForce RTX 3060 Laptop GPU (Cuda)
+GPU Kyiv/100 run 1: 0,55 s; GpuRoadMatrixRunInfo { Device = NVIDIA GeForce RTX 3060 Laptop GPU (Cuda), SubgraphVertices = 341534, SubgraphTransitions = 913832, BatchSize = 64, Batches = 2, Iterations = 3197, ProcessedVertices = 53009123, PrepareTime = 00:00:00.0801496, UploadTime = 00:00:00.0197906, SearchTime = 00:00:00.4531234 }
+  null mismatches 0, max abs error 0,063 m
+GPU Kyiv/100 run 2: 0,48 s; GpuRoadMatrixRunInfo { Device = NVIDIA GeForce RTX 3060 Laptop GPU (Cuda), SubgraphVertices = 341534, SubgraphTransitions = 913832, BatchSize = 64, Batches = 2, Iterations = 3194, ProcessedVertices = 53132086, PrepareTime = 00:00:00.0761676, UploadTime = 00:00:00.0072979, SearchTime = 00:00:00.4010316 }
+  null mismatches 0, max abs error 0,063 m

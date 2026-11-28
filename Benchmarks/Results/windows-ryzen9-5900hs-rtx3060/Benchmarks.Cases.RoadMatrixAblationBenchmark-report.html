@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>Benchmarks.Cases.RoadMatrixAblationBenchmark-20261128-110042</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.22621.4317/22H2/2022Update/SunValley2)
+AMD Ryzen 9 5900HS with Radeon Graphics 3.30GHz, 1 CPU, 16 logical and 8 physical cores
+.NET SDK 10.0.203
+  [Host]     : .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+  Job-TLOIIC : .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>InvocationCount=1  IterationCount=3  UnrollFactor=1  
+WarmupCount=0  
+</code></pre>
+
+<table>
+<thead><tr><th>Method        </th><th>Area</th><th>PointsCount</th><th>Mean </th><th>Error</th><th>StdDev</th><th>Ratio</th><th>RatioSD</th><th>Rank</th><th>Gen0</th><th>Gen1</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>WithoutMainComponent</td><td>Kyiv</td><td>100</td><td>701.7 ms</td><td>209.8 ms</td><td>11.50 ms</td><td>1.00</td><td>0.03</td><td>1</td><td>-</td><td>-</td><td>1.36 GB</td><td>1.00</td>
+</tr><tr><td>AllOptimizations</td><td>Kyiv</td><td>100</td><td>704.3 ms</td><td>429.2 ms</td><td>23.53 ms</td><td>1.00</td><td>0.04</td><td>1</td><td>-</td><td>-</td><td>1.36 GB</td><td>1.00</td>
+</tr><tr><td>WithoutEarlyStop</td><td>Kyiv</td><td>100</td><td>11,971.7 ms</td><td>8,832.6 ms</td><td>484.14 ms</td><td>17.01</td><td>0.78</td><td>2</td><td>-</td><td>-</td><td>1.36 GB</td><td>1.00</td>
+</tr><tr><td>AllOptimizations</td><td>Kyiv</td><td>500</td><td>2,742.0 ms</td><td>850.6 ms</td><td>46.62 ms</td><td>1.00</td><td>0.02</td><td>1</td><td>1000.0000</td><td>-</td><td>1.37 GB</td><td>1.00</td>
+</tr><tr><td>WithoutEarlyStop</td><td>Kyiv</td><td>500</td><td>45,520.5 ms</td><td>9,399.0 ms</td><td>515.19 ms</td><td>16.60</td><td>0.29</td><td>2</td><td>1000.0000</td><td>-</td><td>1.46 GB</td><td>1.06</td>
+</tr><tr><td>WithoutMainComponent</td><td>Kyiv</td><td>500</td><td>46,074.9 ms</td><td>6,038.7 ms</td><td>331.00 ms</td><td>16.81</td><td>0.27</td><td>2</td><td>1000.0000</td><td>-</td><td>1.37 GB</td><td>1.00</td>
+</tr><tr><td>AllOptimizations</td><td>Kyiv</td><td>1000</td><td>5,309.5 ms</td><td>1,272.8 ms</td><td>69.77 ms</td><td>1.00</td><td>0.02</td><td>1</td><td>3000.0000</td><td>1000.0000</td><td>1.4 GB</td><td>1.00</td>
+</tr><tr><td>WithoutMainComponent</td><td>Kyiv</td><td>1000</td><td>92,848.2 ms</td><td>14,220.6 ms</td><td>779.48 ms</td><td>17.49</td><td>0.24</td><td>2</td><td>3000.0000</td><td>1000.0000</td><td>1.49 GB</td><td>1.06</td>
+</tr><tr><td>WithoutEarlyStop</td><td>Kyiv</td><td>1000</td><td>94,201.6 ms</td><td>11,848.2 ms</td><td>649.44 ms</td><td>17.74</td><td>0.23</td><td>2</td><td>3000.0000</td><td>1000.0000</td><td>1.66 GB</td><td>1.18</td>
+</tr><tr><td>WithoutMainComponent</td><td>Ukraine</td><td>100</td><td>10,939.3 ms</td><td>1,869.5 ms</td><td>102.47 ms</td><td>0.99</td><td>0.01</td><td>1</td><td>-</td><td>-</td><td>1.36 GB</td><td>1.00</td>
+</tr><tr><td>WithoutEarlyStop</td><td>Ukraine</td><td>100</td><td>10,997.5 ms</td><td>2,547.1 ms</td><td>139.62 ms</td><td>1.00</td><td>0.01</td><td>1</td><td>-</td><td>-</td><td>1.36 GB</td><td>1.00</td>
+</tr><tr><td>AllOptimizations</td><td>Ukraine</td><td>100</td><td>11,019.9 ms</td><td>2,256.7 ms</td><td>123.70 ms</td><td>1.00</td><td>0.01</td><td>1</td><td>-</td><td>-</td><td>1.36 GB</td><td>1.00</td>
+</tr><tr><td>WithoutMainComponent</td><td>Ukraine</td><td>500</td><td>42,944.4 ms</td><td>1,341.6 ms</td><td>73.54 ms</td><td>0.99</td><td>0.01</td><td>1</td><td>1000.0000</td><td>-</td><td>1.37 GB</td><td>1.00</td>
+</tr><tr><td>WithoutEarlyStop</td><td>Ukraine</td><td>500</td><td>43,277.9 ms</td><td>5,065.7 ms</td><td>277.67 ms</td><td>0.99</td><td>0.01</td><td>1</td><td>1000.0000</td><td>-</td><td>1.37 GB</td><td>1.00</td>
+</tr><tr><td>AllOptimizations</td><td>Ukraine</td><td>500</td><td>43,547.8 ms</td><td>5,649.0 ms</td><td>309.64 ms</td><td>1.00</td><td>0.01</td><td>1</td><td>1000.0000</td><td>-</td><td>1.37 GB</td><td>1.00</td>
+</tr><tr><td>WithoutMainComponent</td><td>Ukraine</td><td>1000</td><td>87,877.9 ms</td><td>32,080.0 ms</td><td>1,758.42 ms</td><td>0.99</td><td>0.02</td><td>1</td><td>3000.0000</td><td>1000.0000</td><td>1.4 GB</td><td>0.94</td>
+</tr><tr><td>AllOptimizations</td><td>Ukraine</td><td>1000</td><td>88,983.3 ms</td><td>21,976.3 ms</td><td>1,204.60 ms</td><td>1.00</td><td>0.02</td><td>1</td><td>3000.0000</td><td>1000.0000</td><td>1.48 GB</td><td>1.00</td>
+</tr><tr><td>WithoutEarlyStop</td><td>Ukraine</td><td>1000</td><td>89,959.9 ms</td><td>50,386.6 ms</td><td>2,761.86 ms</td><td>1.01</td><td>0.03</td><td>1</td><td>3000.0000</td><td>1000.0000</td><td>1.48 GB</td><td>1.00</td>
+</tr></tbody></table>
+</body>
+</html>
