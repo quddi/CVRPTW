@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>Benchmarks.Cases.RoadMatrixGpuBenchmark-20261122-141659</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, macOS Tahoe 26.6.2 (25G83) [Darwin 25.6.0]
+Apple M5 Pro, 1 CPU, 18 logical and 18 physical cores
+.NET SDK 10.0.301
+  [Host]     : .NET 10.0.9 (10.0.9, 10.0.926.27113), Arm64 RyuJIT armv8.0-a
+  Job-FEWCWF : .NET 10.0.9 (10.0.9, 10.0.926.27113), Arm64 RyuJIT armv8.0-a
+</code></pre>
+<pre><code>InvocationCount=1  IterationCount=3  UnrollFactor=1  
+WarmupCount=1  
+</code></pre>
+
+<table>
+<thead><tr><th>Method        </th><th>Area</th><th>PointsCount</th><th>Mean  </th><th>Error</th><th>StdDev</th><th>Ratio</th><th>RatioSD</th><th>Rank</th><th>Gen0</th><th>Gen1</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>GpuNearFar</td><td>Kyiv</td><td>100</td><td>286.5 ms</td><td>25.54 ms</td><td>1.40 ms</td><td>0.79</td><td>0.00</td><td>1</td><td>-</td><td>-</td><td>38442.63 KB</td><td>0.024</td>
+</tr><tr><td>CpuDijkstra</td><td>Kyiv</td><td>100</td><td>360.5 ms</td><td>15.15 ms</td><td>0.83 ms</td><td>1.00</td><td>0.00</td><td>2</td><td>-</td><td>-</td><td>1603879.08 KB</td><td>1.000</td>
+</tr><tr><td>GpuBellmanFord</td><td>Kyiv</td><td>100</td><td>425.8 ms</td><td>32.55 ms</td><td>1.78 ms</td><td>1.18</td><td>0.00</td><td>2</td><td>-</td><td>-</td><td>38442.63 KB</td><td>0.024</td>
+</tr><tr><td>GpuNearFarWholeGraph</td><td>Kyiv</td><td>100</td><td>4,069.9 ms</td><td>38.91 ms</td><td>2.13 ms</td><td>11.29</td><td>0.02</td><td>3</td><td>-</td><td>-</td><td>380.18 KB</td><td>0.000</td>
+</tr><tr><td>GpuNearFar</td><td>Kyiv</td><td>500</td><td>1,294.7 ms</td><td>62.19 ms</td><td>3.41 ms</td><td>0.85</td><td>0.00</td><td>1</td><td>-</td><td>-</td><td>46187.6 KB</td><td>0.029</td>
+</tr><tr><td>CpuDijkstra</td><td>Kyiv</td><td>500</td><td>1,525.8 ms</td><td>10.14 ms</td><td>0.56 ms</td><td>1.00</td><td>0.00</td><td>1</td><td>1000.0000</td><td>-</td><td>1613577.45 KB</td><td>1.000</td>
+</tr><tr><td>GpuBellmanFord</td><td>Kyiv</td><td>500</td><td>1,999.4 ms</td><td>120.89 ms</td><td>6.63 ms</td><td>1.31</td><td>0.00</td><td>2</td><td>-</td><td>-</td><td>46187.6 KB</td><td>0.029</td>
+</tr><tr><td>GpuNearFarWholeGraph</td><td>Kyiv</td><td>500</td><td>19,075.8 ms</td><td>258.52 ms</td><td>14.17 ms</td><td>12.50</td><td>0.01</td><td>3</td><td>-</td><td>-</td><td>8077.74 KB</td><td>0.005</td>
+</tr><tr><td>GpuNearFar</td><td>Kyiv</td><td>1000</td><td>2,563.3 ms</td><td>27.50 ms</td><td>1.51 ms</td><td>0.96</td><td>0.01</td><td>1</td><td>1000.0000</td><td>-</td><td>69521.22 KB</td><td>0.04</td>
+</tr><tr><td>CpuDijkstra</td><td>Kyiv</td><td>1000</td><td>2,672.8 ms</td><td>446.30 ms</td><td>24.46 ms</td><td>1.00</td><td>0.01</td><td>1</td><td>3000.0000</td><td>1000.0000</td><td>1643164.96 KB</td><td>1.00</td>
+</tr><tr><td>GpuBellmanFord</td><td>Kyiv</td><td>1000</td><td>3,936.9 ms</td><td>315.23 ms</td><td>17.28 ms</td><td>1.47</td><td>0.01</td><td>2</td><td>1000.0000</td><td>-</td><td>69521.16 KB</td><td>0.04</td>
+</tr><tr><td>GpuNearFarWholeGraph</td><td>Kyiv</td><td>1000</td><td>37,856.0 ms</td><td>262.65 ms</td><td>14.40 ms</td><td>14.16</td><td>0.11</td><td>3</td><td>1000.0000</td><td>-</td><td>31381.59 KB</td><td>0.02</td>
+</tr><tr><td>CpuDijkstra</td><td>Ukraine</td><td>100</td><td>6,153.7 ms</td><td>214.65 ms</td><td>11.77 ms</td><td>1.00</td><td>0.00</td><td>1</td><td>-</td><td>-</td><td>1605430.7 KB</td><td>1.000</td>
+</tr><tr><td>GpuNearFarWholeGraph</td><td>Ukraine</td><td>100</td><td>7,663.4 ms</td><td>52.68 ms</td><td>2.89 ms</td><td>1.25</td><td>0.00</td><td>2</td><td>-</td><td>-</td><td>390.66 KB</td><td>0.000</td>
+</tr><tr><td>GpuNearFar</td><td>Ukraine</td><td>100</td><td>7,740.8 ms</td><td>186.36 ms</td><td>10.22 ms</td><td>1.26</td><td>0.00</td><td>2</td><td>-</td><td>-</td><td>201747.03 KB</td><td>0.126</td>
+</tr><tr><td>GpuBellmanFord</td><td>Ukraine</td><td>100</td><td>118,004.4 ms</td><td>3,155.79 ms</td><td>172.98 ms</td><td>19.18</td><td>0.04</td><td>3</td><td>-</td><td>-</td><td>201747.03 KB</td><td>0.126</td>
+</tr><tr><td>CpuDijkstra</td><td>Ukraine</td><td>500</td><td>26,722.3 ms</td><td>4,224.00 ms</td><td>231.53 ms</td><td>1.00</td><td>0.01</td><td>1</td><td>1000.0000</td><td>-</td><td>1616020.46 KB</td><td>1.000</td>
+</tr><tr><td>GpuNearFarWholeGraph</td><td>Ukraine</td><td>500</td><td>38,096.6 ms</td><td>1,168.18 ms</td><td>64.03 ms</td><td>1.43</td><td>0.01</td><td>2</td><td>-</td><td>-</td><td>8188.43 KB</td><td>0.005</td>
+</tr><tr><td>GpuNearFar</td><td>Ukraine</td><td>500</td><td>38,104.2 ms</td><td>1,170.33 ms</td><td>64.15 ms</td><td>1.43</td><td>0.01</td><td>2</td><td>-</td><td>-</td><td>209563.55 KB</td><td>0.130</td>
+</tr><tr><td>GpuBellmanFord</td><td>Ukraine</td><td>500</td><td>447,701.7 ms</td><td>1,941.92 ms</td><td>106.44 ms</td><td>16.75</td><td>0.13</td><td>3</td><td>-</td><td>-</td><td>209563.55 KB</td><td>0.130</td>
+</tr><tr><td>CpuDijkstra</td><td>Ukraine</td><td>1000</td><td>44,785.6 ms</td><td>6,422.85 ms</td><td>352.06 ms</td><td>1.00</td><td>0.01</td><td>1</td><td>3000.0000</td><td>1000.0000</td><td>1646496.12 KB</td><td>1.00</td>
+</tr><tr><td>GpuNearFar</td><td>Ukraine</td><td>1000</td><td>75,193.0 ms</td><td>770.68 ms</td><td>42.24 ms</td><td>1.68</td><td>0.01</td><td>2</td><td>1000.0000</td><td>-</td><td>233362.2 KB</td><td>0.14</td>
+</tr><tr><td>GpuNearFarWholeGraph</td><td>Ukraine</td><td>1000</td><td>75,397.4 ms</td><td>881.48 ms</td><td>48.32 ms</td><td>1.68</td><td>0.01</td><td>2</td><td>1000.0000</td><td>-</td><td>31963.64 KB</td><td>0.02</td>
+</tr><tr><td>GpuBellmanFord</td><td>Ukraine</td><td>1000</td><td>868,993.5 ms</td><td>7,970.51 ms</td><td>436.89 ms</td><td>19.40</td><td>0.13</td><td>3</td><td>1000.0000</td><td>-</td><td>233362.2 KB</td><td>0.14</td>
+</tr></tbody></table>
+</body>
+</html>

@@ -1,0 +1,559 @@
+// Validating benchmarks:
+// ***** BenchmarkRunner: Start   *****
+// ***** Found 6 benchmark(s) in total *****
+// ***** Building 1 exe(s) in Parallel: Start   *****
+// start dotnet  restore --nodeReuse:false /p:UseSharedCompilation=false /p:Deterministic=true /p:Optimize=true /p:ArtifactsPath="/Users/quddi/CSharpProjects/CVRPTW/Benchmarks/bin/Release/net10.0/Benchmarks-Job-TLOIIC-1/" /p:OutDir="/Users/quddi/CSharpProjects/CVRPTW/Benchmarks/bin/Release/net10.0/Benchmarks-Job-TLOIIC-1/bin/Release/net10.0/" /p:OutputPath="/Users/quddi/CSharpProjects/CVRPTW/Benchmarks/bin/Release/net10.0/Benchmarks-Job-TLOIIC-1/bin/Release/net10.0/" /p:PublishDir="/Users/quddi/CSharpProjects/CVRPTW/Benchmarks/bin/Release/net10.0/Benchmarks-Job-TLOIIC-1/publish/" in /Users/quddi/CSharpProjects/CVRPTW/Benchmarks/bin/Release/net10.0/Benchmarks-Job-TLOIIC-1
+// command took 1.77 sec and exited with 0
+// start dotnet  build -c Release --no-restore --nodeReuse:false /p:UseSharedCompilation=false /p:Deterministic=true /p:Optimize=true /p:ArtifactsPath="/Users/quddi/CSharpProjects/CVRPTW/Benchmarks/bin/Release/net10.0/Benchmarks-Job-TLOIIC-1/" /p:OutDir="/Users/quddi/CSharpProjects/CVRPTW/Benchmarks/bin/Release/net10.0/Benchmarks-Job-TLOIIC-1/bin/Release/net10.0/" /p:OutputPath="/Users/quddi/CSharpProjects/CVRPTW/Benchmarks/bin/Release/net10.0/Benchmarks-Job-TLOIIC-1/bin/Release/net10.0/" /p:PublishDir="/Users/quddi/CSharpProjects/CVRPTW/Benchmarks/bin/Release/net10.0/Benchmarks-Job-TLOIIC-1/publish/" --output "/Users/quddi/CSharpProjects/CVRPTW/Benchmarks/bin/Release/net10.0/Benchmarks-Job-TLOIIC-1/bin/Release/net10.0/" in /Users/quddi/CSharpProjects/CVRPTW/Benchmarks/bin/Release/net10.0/Benchmarks-Job-TLOIIC-1
+// command took 2.46 sec and exited with 0
+// ***** Done, took 00:00:04 (4.26 sec)   *****
+// Found 6 benchmarks:
+//   RoadMatrixBenchmark.PathsM3: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0) [Area=Kyiv, PointsCount=100]
+//   RoadMatrixBenchmark.PathsM3: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0) [Area=Kyiv, PointsCount=500]
+//   RoadMatrixBenchmark.PathsM3: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0) [Area=Kyiv, PointsCount=1000]
+//   RoadMatrixBenchmark.PathsM3: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0) [Area=Ukraine, PointsCount=100]
+//   RoadMatrixBenchmark.PathsM3: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0) [Area=Ukraine, PointsCount=500]
+//   RoadMatrixBenchmark.PathsM3: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0) [Area=Ukraine, PointsCount=1000]
+
+// **************************
+// Benchmark: RoadMatrixBenchmark.PathsM3: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0) [Area=Kyiv, PointsCount=100]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-TLOIIC-1.dll --anonymousPipes 128 129 --benchmarkName "Benchmarks.Cases.RoadMatrixBenchmark.PathsM3(Area: \"Kyiv\", PointsCount: 100)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0" --benchmarkId 0 in /Users/quddi/CSharpProjects/CVRPTW/Benchmarks/bin/Release/net10.0/Benchmarks-Job-TLOIIC-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.9 (10.0.9, 10.0.926.27113), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0)
+
+OverheadJitting  1: 1 op, 70334.00 ns, 70.3340 us/op
+WorkloadJitting  1: 1 op, 216539917.00 ns, 216.5399 ms/op
+
+OverheadWarmup   1: 1 op, 834.00 ns, 834.0000 ns/op
+OverheadWarmup   2: 1 op, 792.00 ns, 792.0000 ns/op
+OverheadWarmup   3: 1 op, 792.00 ns, 792.0000 ns/op
+OverheadWarmup   4: 1 op, 792.00 ns, 792.0000 ns/op
+OverheadWarmup   5: 1 op, 875.00 ns, 875.0000 ns/op
+OverheadWarmup   6: 1 op, 958.00 ns, 958.0000 ns/op
+OverheadWarmup   7: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadWarmup   8: 1 op, 1042.00 ns, 1.0420 us/op
+OverheadWarmup   9: 1 op, 1083.00 ns, 1.0830 us/op
+OverheadWarmup  10: 1 op, 1042.00 ns, 1.0420 us/op
+
+OverheadActual   1: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadActual   2: 1 op, 917.00 ns, 917.0000 ns/op
+OverheadActual   3: 1 op, 917.00 ns, 917.0000 ns/op
+OverheadActual   4: 1 op, 959.00 ns, 959.0000 ns/op
+OverheadActual   5: 1 op, 1250.00 ns, 1.2500 us/op
+OverheadActual   6: 1 op, 875.00 ns, 875.0000 ns/op
+OverheadActual   7: 1 op, 875.00 ns, 875.0000 ns/op
+OverheadActual   8: 1 op, 916.00 ns, 916.0000 ns/op
+OverheadActual   9: 1 op, 1333.00 ns, 1.3330 us/op
+OverheadActual  10: 1 op, 958.00 ns, 958.0000 ns/op
+OverheadActual  11: 1 op, 1083.00 ns, 1.0830 us/op
+OverheadActual  12: 1 op, 958.00 ns, 958.0000 ns/op
+OverheadActual  13: 1 op, 875.00 ns, 875.0000 ns/op
+OverheadActual  14: 1 op, 1042.00 ns, 1.0420 us/op
+OverheadActual  15: 1 op, 875.00 ns, 875.0000 ns/op
+OverheadActual  16: 1 op, 959.00 ns, 959.0000 ns/op
+OverheadActual  17: 1 op, 958.00 ns, 958.0000 ns/op
+OverheadActual  18: 1 op, 917.00 ns, 917.0000 ns/op
+OverheadActual  19: 1 op, 833.00 ns, 833.0000 ns/op
+OverheadActual  20: 1 op, 3042.00 ns, 3.0420 us/op
+
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 157595542.00 ns, 157.5955 ms/op
+WorkloadActual   2: 1 op, 162415708.00 ns, 162.4157 ms/op
+WorkloadActual   3: 1 op, 158303584.00 ns, 158.3036 ms/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 157594584.00 ns, 157.5946 ms/op
+WorkloadResult   2: 1 op, 162414750.00 ns, 162.4148 ms/op
+WorkloadResult   3: 1 op, 158302626.00 ns, 158.3026 ms/op
+// GC:  0 0 0 2157336 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 7479 has exited with code 0.
+
+Mean = 159.437 ms, StdErr = 1.503 ms (0.94%), N = 3, StdDev = 2.603 ms
+Min = 157.595 ms, Q1 = 157.949 ms, Median = 158.303 ms, Q3 = 160.359 ms, Max = 162.415 ms
+IQR = 2.410 ms, LowerFence = 154.333 ms, UpperFence = 163.974 ms
+ConfidenceInterval = [111.954 ms; 206.921 ms] (CI 99.9%), Margin = 47.483 ms (29.78% of Mean)
+Skewness = 0.35, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 5 (83,3%) benchmark(s) to run. Estimated finish 2026-11-04 0:17 (0h 0m from now) **
+// **************************
+// Benchmark: RoadMatrixBenchmark.PathsM3: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0) [Area=Kyiv, PointsCount=500]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-TLOIIC-1.dll --anonymousPipes 128 129 --benchmarkName "Benchmarks.Cases.RoadMatrixBenchmark.PathsM3(Area: \"Kyiv\", PointsCount: 500)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0" --benchmarkId 1 in /Users/quddi/CSharpProjects/CVRPTW/Benchmarks/bin/Release/net10.0/Benchmarks-Job-TLOIIC-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.9 (10.0.9, 10.0.926.27113), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0)
+
+OverheadJitting  1: 1 op, 72000.00 ns, 72.0000 us/op
+WorkloadJitting  1: 1 op, 296888459.00 ns, 296.8885 ms/op
+
+OverheadWarmup   1: 1 op, 875.00 ns, 875.0000 ns/op
+OverheadWarmup   2: 1 op, 875.00 ns, 875.0000 ns/op
+OverheadWarmup   3: 1 op, 958.00 ns, 958.0000 ns/op
+OverheadWarmup   4: 1 op, 958.00 ns, 958.0000 ns/op
+OverheadWarmup   5: 1 op, 959.00 ns, 959.0000 ns/op
+
+OverheadActual   1: 1 op, 917.00 ns, 917.0000 ns/op
+OverheadActual   2: 1 op, 875.00 ns, 875.0000 ns/op
+OverheadActual   3: 1 op, 542.00 ns, 542.0000 ns/op
+OverheadActual   4: 1 op, 917.00 ns, 917.0000 ns/op
+OverheadActual   5: 1 op, 875.00 ns, 875.0000 ns/op
+OverheadActual   6: 1 op, 917.00 ns, 917.0000 ns/op
+OverheadActual   7: 1 op, 875.00 ns, 875.0000 ns/op
+OverheadActual   8: 1 op, 583.00 ns, 583.0000 ns/op
+OverheadActual   9: 1 op, 833.00 ns, 833.0000 ns/op
+OverheadActual  10: 1 op, 875.00 ns, 875.0000 ns/op
+OverheadActual  11: 1 op, 791.00 ns, 791.0000 ns/op
+OverheadActual  12: 1 op, 1292.00 ns, 1.2920 us/op
+OverheadActual  13: 1 op, 959.00 ns, 959.0000 ns/op
+OverheadActual  14: 1 op, 833.00 ns, 833.0000 ns/op
+OverheadActual  15: 1 op, 958.00 ns, 958.0000 ns/op
+OverheadActual  16: 1 op, 667.00 ns, 667.0000 ns/op
+OverheadActual  17: 1 op, 875.00 ns, 875.0000 ns/op
+OverheadActual  18: 1 op, 708.00 ns, 708.0000 ns/op
+OverheadActual  19: 1 op, 666.00 ns, 666.0000 ns/op
+OverheadActual  20: 1 op, 875.00 ns, 875.0000 ns/op
+
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 245114167.00 ns, 245.1142 ms/op
+WorkloadActual   2: 1 op, 229917167.00 ns, 229.9172 ms/op
+WorkloadActual   3: 1 op, 238007959.00 ns, 238.0080 ms/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 245113292.00 ns, 245.1133 ms/op
+WorkloadResult   2: 1 op, 229916292.00 ns, 229.9163 ms/op
+WorkloadResult   3: 1 op, 238007084.00 ns, 238.0071 ms/op
+// GC:  0 0 0 5417784 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 7486 has exited with code 0.
+
+Mean = 237.679 ms, StdErr = 4.390 ms (1.85%), N = 3, StdDev = 7.604 ms
+Min = 229.916 ms, Q1 = 233.962 ms, Median = 238.007 ms, Q3 = 241.560 ms, Max = 245.113 ms
+IQR = 7.598 ms, LowerFence = 222.564 ms, UpperFence = 252.958 ms
+ConfidenceInterval = [98.957 ms; 376.401 ms] (CI 99.9%), Margin = 138.722 ms (58.37% of Mean)
+Skewness = -0.04, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 4 (66,7%) benchmark(s) to run. Estimated finish 2026-11-04 0:17 (0h 0m from now) **
+// **************************
+// Benchmark: RoadMatrixBenchmark.PathsM3: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0) [Area=Kyiv, PointsCount=1000]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-TLOIIC-1.dll --anonymousPipes 128 129 --benchmarkName "Benchmarks.Cases.RoadMatrixBenchmark.PathsM3(Area: \"Kyiv\", PointsCount: 1000)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0" --benchmarkId 2 in /Users/quddi/CSharpProjects/CVRPTW/Benchmarks/bin/Release/net10.0/Benchmarks-Job-TLOIIC-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.9 (10.0.9, 10.0.926.27113), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0)
+
+OverheadJitting  1: 1 op, 78584.00 ns, 78.5840 us/op
+WorkloadJitting  1: 1 op, 339737959.00 ns, 339.7380 ms/op
+
+OverheadWarmup   1: 1 op, 875.00 ns, 875.0000 ns/op
+OverheadWarmup   2: 1 op, 875.00 ns, 875.0000 ns/op
+OverheadWarmup   3: 1 op, 917.00 ns, 917.0000 ns/op
+OverheadWarmup   4: 1 op, 1209.00 ns, 1.2090 us/op
+OverheadWarmup   5: 1 op, 875.00 ns, 875.0000 ns/op
+OverheadWarmup   6: 1 op, 916.00 ns, 916.0000 ns/op
+
+OverheadActual   1: 1 op, 1084.00 ns, 1.0840 us/op
+OverheadActual   2: 1 op, 875.00 ns, 875.0000 ns/op
+OverheadActual   3: 1 op, 1042.00 ns, 1.0420 us/op
+OverheadActual   4: 1 op, 833.00 ns, 833.0000 ns/op
+OverheadActual   5: 1 op, 833.00 ns, 833.0000 ns/op
+OverheadActual   6: 1 op, 542.00 ns, 542.0000 ns/op
+OverheadActual   7: 1 op, 875.00 ns, 875.0000 ns/op
+OverheadActual   8: 1 op, 1166.00 ns, 1.1660 us/op
+OverheadActual   9: 1 op, 1042.00 ns, 1.0420 us/op
+OverheadActual  10: 1 op, 917.00 ns, 917.0000 ns/op
+OverheadActual  11: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadActual  12: 1 op, 958.00 ns, 958.0000 ns/op
+OverheadActual  13: 1 op, 1041.00 ns, 1.0410 us/op
+OverheadActual  14: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadActual  15: 1 op, 917.00 ns, 917.0000 ns/op
+OverheadActual  16: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadActual  17: 1 op, 1042.00 ns, 1.0420 us/op
+OverheadActual  18: 1 op, 917.00 ns, 917.0000 ns/op
+OverheadActual  19: 1 op, 1083.00 ns, 1.0830 us/op
+OverheadActual  20: 1 op, 583.00 ns, 583.0000 ns/op
+
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 246102583.00 ns, 246.1026 ms/op
+WorkloadActual   2: 1 op, 240307167.00 ns, 240.3072 ms/op
+WorkloadActual   3: 1 op, 229131917.00 ns, 229.1319 ms/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 246101604.00 ns, 246.1016 ms/op
+WorkloadResult   2: 1 op, 240306188.00 ns, 240.3062 ms/op
+WorkloadResult   3: 1 op, 229130938.00 ns, 229.1309 ms/op
+// GC:  0 0 0 7940848 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 7489 has exited with code 0.
+
+Mean = 238.513 ms, StdErr = 4.980 ms (2.09%), N = 3, StdDev = 8.626 ms
+Min = 229.131 ms, Q1 = 234.719 ms, Median = 240.306 ms, Q3 = 243.204 ms, Max = 246.102 ms
+IQR = 8.485 ms, LowerFence = 221.991 ms, UpperFence = 255.932 ms
+ConfidenceInterval = [81.137 ms; 395.888 ms] (CI 99.9%), Margin = 157.376 ms (65.98% of Mean)
+Skewness = -0.2, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 3 (50,0%) benchmark(s) to run. Estimated finish 2026-11-04 0:17 (0h 0m from now) **
+// **************************
+// Benchmark: RoadMatrixBenchmark.PathsM3: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0) [Area=Ukraine, PointsCount=100]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-TLOIIC-1.dll --anonymousPipes 128 129 --benchmarkName "Benchmarks.Cases.RoadMatrixBenchmark.PathsM3(Area: \"Ukraine\", PointsCount: 100)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0" --benchmarkId 3 in /Users/quddi/CSharpProjects/CVRPTW/Benchmarks/bin/Release/net10.0/Benchmarks-Job-TLOIIC-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.9 (10.0.9, 10.0.926.27113), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0)
+
+OverheadJitting  1: 1 op, 71500.00 ns, 71.5000 us/op
+WorkloadJitting  1: 1 op, 1597223291.00 ns, 1.5972 s/op
+
+OverheadWarmup   1: 1 op, 1084.00 ns, 1.0840 us/op
+OverheadWarmup   2: 1 op, 666.00 ns, 666.0000 ns/op
+OverheadWarmup   3: 1 op, 1250.00 ns, 1.2500 us/op
+OverheadWarmup   4: 1 op, 1166.00 ns, 1.1660 us/op
+OverheadWarmup   5: 1 op, 1042.00 ns, 1.0420 us/op
+OverheadWarmup   6: 1 op, 958.00 ns, 958.0000 ns/op
+OverheadWarmup   7: 1 op, 917.00 ns, 917.0000 ns/op
+OverheadWarmup   8: 1 op, 958.00 ns, 958.0000 ns/op
+OverheadWarmup   9: 1 op, 791.00 ns, 791.0000 ns/op
+
+OverheadActual   1: 1 op, 1083.00 ns, 1.0830 us/op
+OverheadActual   2: 1 op, 1167.00 ns, 1.1670 us/op
+OverheadActual   3: 1 op, 1083.00 ns, 1.0830 us/op
+OverheadActual   4: 1 op, 708.00 ns, 708.0000 ns/op
+OverheadActual   5: 1 op, 334.00 ns, 334.0000 ns/op
+OverheadActual   6: 1 op, 1083.00 ns, 1.0830 us/op
+OverheadActual   7: 1 op, 1042.00 ns, 1.0420 us/op
+OverheadActual   8: 1 op, 1083.00 ns, 1.0830 us/op
+OverheadActual   9: 1 op, 1125.00 ns, 1.1250 us/op
+OverheadActual  10: 1 op, 1041.00 ns, 1.0410 us/op
+OverheadActual  11: 1 op, 1333.00 ns, 1.3330 us/op
+OverheadActual  12: 1 op, 791.00 ns, 791.0000 ns/op
+OverheadActual  13: 1 op, 917.00 ns, 917.0000 ns/op
+OverheadActual  14: 1 op, 1041.00 ns, 1.0410 us/op
+OverheadActual  15: 1 op, 750.00 ns, 750.0000 ns/op
+OverheadActual  16: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadActual  17: 1 op, 416.00 ns, 416.0000 ns/op
+OverheadActual  18: 1 op, 1292.00 ns, 1.2920 us/op
+OverheadActual  19: 1 op, 958.00 ns, 958.0000 ns/op
+OverheadActual  20: 1 op, 1042.00 ns, 1.0420 us/op
+
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 1556631792.00 ns, 1.5566 s/op
+WorkloadActual   2: 1 op, 1607730041.00 ns, 1.6077 s/op
+WorkloadActual   3: 1 op, 1556674833.00 ns, 1.5567 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 1556630750.50 ns, 1.5566 s/op
+WorkloadResult   2: 1 op, 1607728999.50 ns, 1.6077 s/op
+WorkloadResult   3: 1 op, 1556673791.50 ns, 1.5567 s/op
+// GC:  1 0 0 11517120 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 7494 has exited with code 0.
+
+Mean = 1.574 s, StdErr = 0.017 s (1.08%), N = 3, StdDev = 0.029 s
+Min = 1.557 s, Q1 = 1.557 s, Median = 1.557 s, Q3 = 1.582 s, Max = 1.608 s
+IQR = 0.026 s, LowerFence = 1.518 s, UpperFence = 1.621 s
+ConfidenceInterval = [1.036 s; 2.112 s] (CI 99.9%), Margin = 0.538 s (34.19% of Mean)
+Skewness = 0.38, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 2 (33,3%) benchmark(s) to run. Estimated finish 2026-11-04 0:19 (0h 0m from now) **
+// **************************
+// Benchmark: RoadMatrixBenchmark.PathsM3: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0) [Area=Ukraine, PointsCount=500]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-TLOIIC-1.dll --anonymousPipes 128 129 --benchmarkName "Benchmarks.Cases.RoadMatrixBenchmark.PathsM3(Area: \"Ukraine\", PointsCount: 500)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0" --benchmarkId 4 in /Users/quddi/CSharpProjects/CVRPTW/Benchmarks/bin/Release/net10.0/Benchmarks-Job-TLOIIC-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.9 (10.0.9, 10.0.926.27113), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0)
+
+OverheadJitting  1: 1 op, 80000.00 ns, 80.0000 us/op
+WorkloadJitting  1: 1 op, 2718299500.00 ns, 2.7183 s/op
+
+OverheadWarmup   1: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadWarmup   2: 1 op, 917.00 ns, 917.0000 ns/op
+OverheadWarmup   3: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadWarmup   4: 1 op, 1083.00 ns, 1.0830 us/op
+OverheadWarmup   5: 1 op, 1125.00 ns, 1.1250 us/op
+OverheadWarmup   6: 1 op, 958.00 ns, 958.0000 ns/op
+OverheadWarmup   7: 1 op, 1125.00 ns, 1.1250 us/op
+OverheadWarmup   8: 1 op, 750.00 ns, 750.0000 ns/op
+
+OverheadActual   1: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadActual   2: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadActual   3: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadActual   4: 1 op, 875.00 ns, 875.0000 ns/op
+OverheadActual   5: 1 op, 959.00 ns, 959.0000 ns/op
+OverheadActual   6: 1 op, 750.00 ns, 750.0000 ns/op
+OverheadActual   7: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadActual   8: 1 op, 958.00 ns, 958.0000 ns/op
+OverheadActual   9: 1 op, 958.00 ns, 958.0000 ns/op
+OverheadActual  10: 1 op, 875.00 ns, 875.0000 ns/op
+OverheadActual  11: 1 op, 1083.00 ns, 1.0830 us/op
+OverheadActual  12: 1 op, 958.00 ns, 958.0000 ns/op
+OverheadActual  13: 1 op, 1083.00 ns, 1.0830 us/op
+OverheadActual  14: 1 op, 958.00 ns, 958.0000 ns/op
+OverheadActual  15: 1 op, 1083.00 ns, 1.0830 us/op
+OverheadActual  16: 1 op, 1125.00 ns, 1.1250 us/op
+OverheadActual  17: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadActual  18: 1 op, 875.00 ns, 875.0000 ns/op
+OverheadActual  19: 1 op, 1042.00 ns, 1.0420 us/op
+OverheadActual  20: 1 op, 833.00 ns, 833.0000 ns/op
+
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 2674340208.00 ns, 2.6743 s/op
+WorkloadActual   2: 1 op, 2652749291.00 ns, 2.6527 s/op
+WorkloadActual   3: 1 op, 2642252875.00 ns, 2.6423 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 2674339228.50 ns, 2.6743 s/op
+WorkloadResult   2: 1 op, 2652748311.50 ns, 2.6527 s/op
+WorkloadResult   3: 1 op, 2642251895.50 ns, 2.6423 s/op
+// GC:  3 0 0 30896176 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 7514 has exited with code 0.
+
+Mean = 2.656 s, StdErr = 0.009 s (0.36%), N = 3, StdDev = 0.016 s
+Min = 2.642 s, Q1 = 2.648 s, Median = 2.653 s, Q3 = 2.664 s, Max = 2.674 s
+IQR = 0.016 s, LowerFence = 2.623 s, UpperFence = 2.688 s
+ConfidenceInterval = [2.358 s; 2.955 s] (CI 99.9%), Margin = 0.298 s (11.24% of Mean)
+Skewness = 0.21, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 1 (16,7%) benchmark(s) to run. Estimated finish 2026-11-04 0:23 (0h 1m from now) **
+// **************************
+// Benchmark: RoadMatrixBenchmark.PathsM3: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0) [Area=Ukraine, PointsCount=1000]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-TLOIIC-1.dll --anonymousPipes 128 129 --benchmarkName "Benchmarks.Cases.RoadMatrixBenchmark.PathsM3(Area: \"Ukraine\", PointsCount: 1000)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0" --benchmarkId 5 in /Users/quddi/CSharpProjects/CVRPTW/Benchmarks/bin/Release/net10.0/Benchmarks-Job-TLOIIC-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.9 (10.0.9, 10.0.926.27113), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0)
+
+OverheadJitting  1: 1 op, 78167.00 ns, 78.1670 us/op
+WorkloadJitting  1: 1 op, 3171421125.00 ns, 3.1714 s/op
+
+OverheadWarmup   1: 1 op, 1083.00 ns, 1.0830 us/op
+OverheadWarmup   2: 1 op, 917.00 ns, 917.0000 ns/op
+OverheadWarmup   3: 1 op, 875.00 ns, 875.0000 ns/op
+OverheadWarmup   4: 1 op, 834.00 ns, 834.0000 ns/op
+OverheadWarmup   5: 1 op, 834.00 ns, 834.0000 ns/op
+OverheadWarmup   6: 1 op, 750.00 ns, 750.0000 ns/op
+OverheadWarmup   7: 1 op, 250.00 ns, 250.0000 ns/op
+OverheadWarmup   8: 1 op, 1084.00 ns, 1.0840 us/op
+OverheadWarmup   9: 1 op, 875.00 ns, 875.0000 ns/op
+
+OverheadActual   1: 1 op, 917.00 ns, 917.0000 ns/op
+OverheadActual   2: 1 op, 1083.00 ns, 1.0830 us/op
+OverheadActual   3: 1 op, 1083.00 ns, 1.0830 us/op
+OverheadActual   4: 1 op, 500.00 ns, 500.0000 ns/op
+OverheadActual   5: 1 op, 667.00 ns, 667.0000 ns/op
+OverheadActual   6: 1 op, 500.00 ns, 500.0000 ns/op
+OverheadActual   7: 1 op, 667.00 ns, 667.0000 ns/op
+OverheadActual   8: 1 op, 500.00 ns, 500.0000 ns/op
+OverheadActual   9: 1 op, 416.00 ns, 416.0000 ns/op
+OverheadActual  10: 1 op, 416.00 ns, 416.0000 ns/op
+OverheadActual  11: 1 op, 958.00 ns, 958.0000 ns/op
+OverheadActual  12: 1 op, 583.00 ns, 583.0000 ns/op
+OverheadActual  13: 1 op, 792.00 ns, 792.0000 ns/op
+OverheadActual  14: 1 op, 791.00 ns, 791.0000 ns/op
+OverheadActual  15: 1 op, 792.00 ns, 792.0000 ns/op
+OverheadActual  16: 1 op, 1042.00 ns, 1.0420 us/op
+OverheadActual  17: 1 op, 625.00 ns, 625.0000 ns/op
+OverheadActual  18: 1 op, 625.00 ns, 625.0000 ns/op
+OverheadActual  19: 1 op, 667.00 ns, 667.0000 ns/op
+OverheadActual  20: 1 op, 667.00 ns, 667.0000 ns/op
+
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 3098108958.00 ns, 3.0981 s/op
+WorkloadActual   2: 1 op, 3066355875.00 ns, 3.0664 s/op
+WorkloadActual   3: 1 op, 3041003958.00 ns, 3.0410 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 3098108291.00 ns, 3.0981 s/op
+WorkloadResult   2: 1 op, 3066355208.00 ns, 3.0664 s/op
+WorkloadResult   3: 1 op, 3041003291.00 ns, 3.0410 s/op
+// GC:  5 0 0 49135256 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 7652 has exited with code 0.
+
+Mean = 3.068 s, StdErr = 0.017 s (0.54%), N = 3, StdDev = 0.029 s
+Min = 3.041 s, Q1 = 3.054 s, Median = 3.066 s, Q3 = 3.082 s, Max = 3.098 s
+IQR = 0.029 s, LowerFence = 3.011 s, UpperFence = 3.125 s
+ConfidenceInterval = [2.546 s; 3.590 s] (CI 99.9%), Margin = 0.522 s (17.01% of Mean)
+Skewness = 0.07, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 0 (0,0%) benchmark(s) to run. Estimated finish 2026-11-04 0:30 (0h 0m from now) **
+// ***** BenchmarkRunner: Finish  *****
+
+// * Export *
+  BenchmarkDotNet.Artifacts/results/Benchmarks.Cases.RoadMatrixBenchmark-report.csv
+  BenchmarkDotNet.Artifacts/results/Benchmarks.Cases.RoadMatrixBenchmark-report-github.md
+  BenchmarkDotNet.Artifacts/results/Benchmarks.Cases.RoadMatrixBenchmark-report.html
+
+// * Detailed results *
+RoadMatrixBenchmark.PathsM3: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0) [Area=Kyiv, PointsCount=100]
+Runtime = .NET 10.0.9 (10.0.9, 10.0.926.27113), Arm64 RyuJIT armv8.0-a; GC = Concurrent Workstation
+Mean = 159.437 ms, StdErr = 1.503 ms (0.94%), N = 3, StdDev = 2.603 ms
+Min = 157.595 ms, Q1 = 157.949 ms, Median = 158.303 ms, Q3 = 160.359 ms, Max = 162.415 ms
+IQR = 2.410 ms, LowerFence = 154.333 ms, UpperFence = 163.974 ms
+ConfidenceInterval = [111.954 ms; 206.921 ms] (CI 99.9%), Margin = 47.483 ms (29.78% of Mean)
+Skewness = 0.35, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[155.226 ms ; 160.317 ms) | @@
+[160.317 ms ; 164.783 ms) | @
+---------------------------------------------------
+
+RoadMatrixBenchmark.PathsM3: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0) [Area=Kyiv, PointsCount=500]
+Runtime = .NET 10.0.9 (10.0.9, 10.0.926.27113), Arm64 RyuJIT armv8.0-a; GC = Concurrent Workstation
+Mean = 237.679 ms, StdErr = 4.390 ms (1.85%), N = 3, StdDev = 7.604 ms
+Min = 229.916 ms, Q1 = 233.962 ms, Median = 238.007 ms, Q3 = 241.560 ms, Max = 245.113 ms
+IQR = 7.598 ms, LowerFence = 222.564 ms, UpperFence = 252.958 ms
+ConfidenceInterval = [98.957 ms; 376.401 ms] (CI 99.9%), Margin = 138.722 ms (58.37% of Mean)
+Skewness = -0.04, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[222.997 ms ; 234.640 ms) | @
+[234.640 ms ; 248.480 ms) | @@
+---------------------------------------------------
+
+RoadMatrixBenchmark.PathsM3: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0) [Area=Kyiv, PointsCount=1000]
+Runtime = .NET 10.0.9 (10.0.9, 10.0.926.27113), Arm64 RyuJIT armv8.0-a; GC = Concurrent Workstation
+Mean = 238.513 ms, StdErr = 4.980 ms (2.09%), N = 3, StdDev = 8.626 ms
+Min = 229.131 ms, Q1 = 234.719 ms, Median = 240.306 ms, Q3 = 243.204 ms, Max = 246.102 ms
+IQR = 8.485 ms, LowerFence = 221.991 ms, UpperFence = 255.932 ms
+ConfidenceInterval = [81.137 ms; 395.888 ms] (CI 99.9%), Margin = 157.376 ms (65.98% of Mean)
+Skewness = -0.2, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[221.281 ms ; 235.354 ms) | @
+[235.354 ms ; 253.952 ms) | @@
+---------------------------------------------------
+
+RoadMatrixBenchmark.PathsM3: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0) [Area=Ukraine, PointsCount=100]
+Runtime = .NET 10.0.9 (10.0.9, 10.0.926.27113), Arm64 RyuJIT armv8.0-a; GC = Concurrent Workstation
+Mean = 1.574 s, StdErr = 0.017 s (1.08%), N = 3, StdDev = 0.029 s
+Min = 1.557 s, Q1 = 1.557 s, Median = 1.557 s, Q3 = 1.582 s, Max = 1.608 s
+IQR = 0.026 s, LowerFence = 1.518 s, UpperFence = 1.621 s
+ConfidenceInterval = [1.036 s; 2.112 s] (CI 99.9%), Margin = 0.538 s (34.19% of Mean)
+Skewness = 0.38, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[1.555 s ; 1.609 s) | @@@
+---------------------------------------------------
+
+RoadMatrixBenchmark.PathsM3: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0) [Area=Ukraine, PointsCount=500]
+Runtime = .NET 10.0.9 (10.0.9, 10.0.926.27113), Arm64 RyuJIT armv8.0-a; GC = Concurrent Workstation
+Mean = 2.656 s, StdErr = 0.009 s (0.36%), N = 3, StdDev = 0.016 s
+Min = 2.642 s, Q1 = 2.648 s, Median = 2.653 s, Q3 = 2.664 s, Max = 2.674 s
+IQR = 0.016 s, LowerFence = 2.623 s, UpperFence = 2.688 s
+ConfidenceInterval = [2.358 s; 2.955 s] (CI 99.9%), Margin = 0.298 s (11.24% of Mean)
+Skewness = 0.21, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[2.627 s ; 2.689 s) | @@@
+---------------------------------------------------
+
+RoadMatrixBenchmark.PathsM3: Job-TLOIIC(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=0) [Area=Ukraine, PointsCount=1000]
+Runtime = .NET 10.0.9 (10.0.9, 10.0.926.27113), Arm64 RyuJIT armv8.0-a; GC = Concurrent Workstation
+Mean = 3.068 s, StdErr = 0.017 s (0.54%), N = 3, StdDev = 0.029 s
+Min = 3.041 s, Q1 = 3.054 s, Median = 3.066 s, Q3 = 3.082 s, Max = 3.098 s
+IQR = 0.029 s, LowerFence = 3.011 s, UpperFence = 3.125 s
+ConfidenceInterval = [2.546 s; 3.590 s] (CI 99.9%), Margin = 0.522 s (17.01% of Mean)
+Skewness = 0.07, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[3.023 s ; 3.124 s) | @@@
+---------------------------------------------------
+
+// * Summary *
+
+BenchmarkDotNet v0.15.8, macOS Tahoe 26.6.2 (25G83) [Darwin 25.6.0]
+Apple M5 Pro, 1 CPU, 18 logical and 18 physical cores
+.NET SDK 10.0.301
+  [Host]     : .NET 10.0.9 (10.0.9, 10.0.926.27113), Arm64 RyuJIT armv8.0-a
+  Job-TLOIIC : .NET 10.0.9 (10.0.9, 10.0.926.27113), Arm64 RyuJIT armv8.0-a
+
+InvocationCount=1  IterationCount=3  UnrollFactor=1  
+WarmupCount=0  
+
+| Method  | Area    | PointsCount | Mean       | Error     | StdDev   | Rank | Gen0      | Allocated |
+|-------- |-------- |------------ |-----------:|----------:|---------:|-----:|----------:|----------:|
+| PathsM3 | Kyiv    | 100         |   159.4 ms |  47.48 ms |  2.60 ms |    1 |         - |   2.06 MB |
+| PathsM3 | Kyiv    | 500         |   237.7 ms | 138.72 ms |  7.60 ms |    2 |         - |   5.17 MB |
+| PathsM3 | Kyiv    | 1000        |   238.5 ms | 157.38 ms |  8.63 ms |    2 |         - |   7.57 MB |
+| PathsM3 | Ukraine | 100         | 1,573.7 ms | 537.99 ms | 29.49 ms |    3 | 1000.0000 |  10.98 MB |
+| PathsM3 | Ukraine | 500         | 2,656.4 ms | 298.47 ms | 16.36 ms |    4 | 3000.0000 |  29.46 MB |
+| PathsM3 | Ukraine | 1000        | 3,068.5 ms | 521.99 ms | 28.61 ms |    4 | 5000.0000 |  46.86 MB |
+
+// * Legends *
+  Area        : Value of the 'Area' parameter
+  PointsCount : Value of the 'PointsCount' parameter
+  Mean        : Arithmetic mean of all measurements
+  Error       : Half of 99.9% confidence interval
+  StdDev      : Standard deviation of all measurements
+  Rank        : Relative position of current benchmark mean among all benchmarks (Arabic style)
+  Gen0        : GC Generation 0 collects per 1000 operations
+  Allocated   : Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)
+  1 ms        : 1 Millisecond (0.001 sec)
+
+// * Diagnostic Output - MemoryDiagnoser *
+
+
+// ***** BenchmarkRunner: End *****
+Run time: 00:12:58 (778.22 sec), executed benchmarks: 6
+
+Global total time: 00:13:02 (782.63 sec), executed benchmarks: 6
+// * Artifacts cleanup *
+Artifacts cleanup is finished
