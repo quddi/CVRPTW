@@ -1,0 +1,2051 @@
+// Validating benchmarks:
+// ***** BenchmarkRunner: Start   *****
+// ***** Found 24 benchmark(s) in total *****
+// ***** Building 1 exe(s) in Parallel: Start   *****
+// start dotnet  restore --nodeReuse:false /p:UseSharedCompilation=false /p:Deterministic=true /p:Optimize=true /p:ArtifactsPath="D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1/" /p:OutDir="D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0/" /p:OutputPath="D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0/" /p:PublishDir="D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\publish/" in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1
+// command took 3.07 sec and exited with 0
+// start dotnet  build -c Release --no-restore --nodeReuse:false /p:UseSharedCompilation=false /p:Deterministic=true /p:Optimize=true /p:ArtifactsPath="D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1/" /p:OutDir="D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0/" /p:OutputPath="D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0/" /p:PublishDir="D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\publish/" --output "D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0/" in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1
+// command took 12.06 sec and exited with 0
+// ***** Done, took 00:00:15 (15.26 sec)   *****
+// Found 24 benchmarks:
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=16, DeltaMeters=0]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=16, DeltaMeters=2000]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=16, DeltaMeters=8000]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=16, DeltaMeters=32000]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=64, DeltaMeters=0]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=64, DeltaMeters=2000]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=64, DeltaMeters=8000]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=64, DeltaMeters=32000]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=128, DeltaMeters=0]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=128, DeltaMeters=2000]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=128, DeltaMeters=8000]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=128, DeltaMeters=32000]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=16, DeltaMeters=0]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=16, DeltaMeters=2000]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=16, DeltaMeters=8000]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=16, DeltaMeters=32000]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=64, DeltaMeters=0]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=64, DeltaMeters=2000]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=64, DeltaMeters=8000]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=64, DeltaMeters=32000]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=128, DeltaMeters=0]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=128, DeltaMeters=2000]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=128, DeltaMeters=8000]
+//   RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=128, DeltaMeters=32000]
+
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=16, DeltaMeters=0]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 940 1100 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Kyiv:1000\", BatchSize: 16, DeltaMeters: 0)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 0 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 224600.00 ns, 224.6000 us/op
+WorkloadJitting  1: 1 op, 11933168000.00 ns, 11.9332 s/op
+
+OverheadWarmup   1: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   2: 1 op, 2000.00 ns, 2.0000 us/op
+OverheadWarmup   3: 1 op, 2000.00 ns, 2.0000 us/op
+OverheadWarmup   4: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   5: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadWarmup   6: 1 op, 3300.00 ns, 3.3000 us/op
+
+OverheadActual   1: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   2: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual   3: 1 op, 2600.00 ns, 2.6000 us/op
+OverheadActual   4: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadActual   5: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   6: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual   7: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual   8: 1 op, 3600.00 ns, 3.6000 us/op
+OverheadActual   9: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  10: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  11: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual  12: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual  13: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  14: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  15: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  16: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual  17: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual  18: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  19: 1 op, 2000.00 ns, 2.0000 us/op
+OverheadActual  20: 1 op, 1400.00 ns, 1.4000 us/op
+
+WorkloadWarmup   1: 1 op, 12017629700.00 ns, 12.0176 s/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 11849634600.00 ns, 11.8496 s/op
+WorkloadActual   2: 1 op, 11848411500.00 ns, 11.8484 s/op
+WorkloadActual   3: 1 op, 11865391800.00 ns, 11.8654 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 11849633150.00 ns, 11.8496 s/op
+WorkloadResult   2: 1 op, 11848410050.00 ns, 11.8484 s/op
+WorkloadResult   3: 1 op, 11865390350.00 ns, 11.8654 s/op
+// GC:  1 0 0 71473536 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 16208 has exited with code 0.
+
+Mean = 11.854 s, StdErr = 0.005 s (0.05%), N = 3, StdDev = 0.009 s
+Min = 11.848 s, Q1 = 11.849 s, Median = 11.850 s, Q3 = 11.858 s, Max = 11.865 s
+IQR = 0.008 s, LowerFence = 11.836 s, UpperFence = 11.870 s
+ConfidenceInterval = [11.682 s; 12.027 s] (CI 99.9%), Margin = 0.173 s (1.46% of Mean)
+Skewness = 0.38, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 23 (95,8%) benchmark(s) to run. Estimated finish 2026-11-28 18:09 (0h 34m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=16, DeltaMeters=2000]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 952 912 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Kyiv:1000\", BatchSize: 16, DeltaMeters: 2000)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 1 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 197600.00 ns, 197.6000 us/op
+WorkloadJitting  1: 1 op, 5380371500.00 ns, 5.3804 s/op
+
+OverheadWarmup   1: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadWarmup   2: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   3: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadWarmup   4: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   5: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadWarmup   6: 1 op, 1100.00 ns, 1.1000 us/op
+
+OverheadActual   1: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   2: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   3: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual   4: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   5: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   6: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   7: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual   8: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual   9: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  10: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  11: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual  12: 1 op, 1900.00 ns, 1.9000 us/op
+OverheadActual  13: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadActual  14: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual  15: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  16: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  17: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  18: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  19: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  20: 1 op, 1600.00 ns, 1.6000 us/op
+
+WorkloadWarmup   1: 1 op, 5485658100.00 ns, 5.4857 s/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 5182258400.00 ns, 5.1823 s/op
+WorkloadActual   2: 1 op, 5180590900.00 ns, 5.1806 s/op
+WorkloadActual   3: 1 op, 5183531200.00 ns, 5.1835 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 5182257050.00 ns, 5.1823 s/op
+WorkloadResult   2: 1 op, 5180589550.00 ns, 5.1806 s/op
+WorkloadResult   3: 1 op, 5183529850.00 ns, 5.1835 s/op
+// GC:  1 0 0 71929744 1
+// Threading:  0 1 1
+
+// AfterAll
+// Benchmark Process 7640 has exited with code 0.
+
+Mean = 5.182 s, StdErr = 0.001 s (0.02%), N = 3, StdDev = 0.001 s
+Min = 5.181 s, Q1 = 5.181 s, Median = 5.182 s, Q3 = 5.183 s, Max = 5.184 s
+IQR = 0.001 s, LowerFence = 5.179 s, UpperFence = 5.185 s
+ConfidenceInterval = [5.155 s; 5.209 s] (CI 99.9%), Margin = 0.027 s (0.52% of Mean)
+Skewness = -0.09, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 22 (91,7%) benchmark(s) to run. Estimated finish 2026-11-28 18:01 (0h 25m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=16, DeltaMeters=8000]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 672 956 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Kyiv:1000\", BatchSize: 16, DeltaMeters: 8000)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 2 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 205900.00 ns, 205.9000 us/op
+WorkloadJitting  1: 1 op, 5017167300.00 ns, 5.0172 s/op
+
+OverheadWarmup   1: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadWarmup   2: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadWarmup   3: 1 op, 1900.00 ns, 1.9000 us/op
+OverheadWarmup   4: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadWarmup   5: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadWarmup   6: 1 op, 1300.00 ns, 1.3000 us/op
+
+OverheadActual   1: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadActual   2: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadActual   3: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   4: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadActual   5: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual   6: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual   7: 1 op, 1900.00 ns, 1.9000 us/op
+OverheadActual   8: 1 op, 1900.00 ns, 1.9000 us/op
+OverheadActual   9: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  10: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  11: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  12: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  13: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  14: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  15: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  16: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  17: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  18: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual  19: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  20: 1 op, 1200.00 ns, 1.2000 us/op
+
+WorkloadWarmup   1: 1 op, 5076341500.00 ns, 5.0763 s/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 4849869900.00 ns, 4.8499 s/op
+WorkloadActual   2: 1 op, 4831633200.00 ns, 4.8316 s/op
+WorkloadActual   3: 1 op, 4838136300.00 ns, 4.8381 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 4849868550.00 ns, 4.8499 s/op
+WorkloadResult   2: 1 op, 4831631850.00 ns, 4.8316 s/op
+WorkloadResult   3: 1 op, 4838134950.00 ns, 4.8381 s/op
+// GC:  1 0 0 71635344 1
+// Threading:  0 1 1
+
+// AfterAll
+// Benchmark Process 30848 has exited with code 0.
+
+Mean = 4.840 s, StdErr = 0.005 s (0.11%), N = 3, StdDev = 0.009 s
+Min = 4.832 s, Q1 = 4.835 s, Median = 4.838 s, Q3 = 4.844 s, Max = 4.850 s
+IQR = 0.009 s, LowerFence = 4.821 s, UpperFence = 4.858 s
+ConfidenceInterval = [4.671 s; 5.008 s] (CI 99.9%), Margin = 0.169 s (3.48% of Mean)
+Skewness = 0.18, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 21 (87,5%) benchmark(s) to run. Estimated finish 2026-11-28 17:58 (0h 21m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=16, DeltaMeters=32000]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 664 2576 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Kyiv:1000\", BatchSize: 16, DeltaMeters: 32000)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 3 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 193400.00 ns, 193.4000 us/op
+WorkloadJitting  1: 1 op, 8543514300.00 ns, 8.5435 s/op
+
+OverheadWarmup   1: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadWarmup   2: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadWarmup   3: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadWarmup   4: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadWarmup   5: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadWarmup   6: 1 op, 1200.00 ns, 1.2000 us/op
+
+OverheadActual   1: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   2: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   3: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   4: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual   5: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   6: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadActual   7: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   8: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadActual   9: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadActual  10: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  11: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  12: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  13: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  14: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  15: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual  16: 1 op, 1900.00 ns, 1.9000 us/op
+OverheadActual  17: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  18: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual  19: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  20: 1 op, 1900.00 ns, 1.9000 us/op
+
+WorkloadWarmup   1: 1 op, 8703488100.00 ns, 8.7035 s/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 8421828500.00 ns, 8.4218 s/op
+WorkloadActual   2: 1 op, 8441953400.00 ns, 8.4420 s/op
+WorkloadActual   3: 1 op, 8441476400.00 ns, 8.4415 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 8421827200.00 ns, 8.4218 s/op
+WorkloadResult   2: 1 op, 8441952100.00 ns, 8.4420 s/op
+WorkloadResult   3: 1 op, 8441475100.00 ns, 8.4415 s/op
+// GC:  1 0 0 71551344 1
+// Threading:  0 1 1
+
+// AfterAll
+// Benchmark Process 28392 has exited with code 0.
+
+Mean = 8.435 s, StdErr = 0.007 s (0.08%), N = 3, StdDev = 0.011 s
+Min = 8.422 s, Q1 = 8.432 s, Median = 8.441 s, Q3 = 8.442 s, Max = 8.442 s
+IQR = 0.010 s, LowerFence = 8.417 s, UpperFence = 8.457 s
+ConfidenceInterval = [8.226 s; 8.645 s] (CI 99.9%), Margin = 0.210 s (2.48% of Mean)
+Skewness = -0.38, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 20 (83,3%) benchmark(s) to run. Estimated finish 2026-11-28 17:59 (0h 21m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=64, DeltaMeters=0]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 664 2584 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Kyiv:1000\", BatchSize: 64, DeltaMeters: 0)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 4 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 198900.00 ns, 198.9000 us/op
+WorkloadJitting  1: 1 op, 6239760500.00 ns, 6.2398 s/op
+
+OverheadWarmup   1: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadWarmup   2: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   3: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadWarmup   4: 1 op, 1900.00 ns, 1.9000 us/op
+OverheadWarmup   5: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   6: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   7: 1 op, 1600.00 ns, 1.6000 us/op
+
+OverheadActual   1: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual   2: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   3: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   4: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadActual   5: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   6: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   7: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   8: 1 op, 3200.00 ns, 3.2000 us/op
+OverheadActual   9: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  10: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  11: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  12: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  13: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual  14: 1 op, 2000.00 ns, 2.0000 us/op
+OverheadActual  15: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual  16: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual  17: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  18: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  19: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual  20: 1 op, 1100.00 ns, 1.1000 us/op
+
+WorkloadWarmup   1: 1 op, 6320398500.00 ns, 6.3204 s/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 6140851600.00 ns, 6.1409 s/op
+WorkloadActual   2: 1 op, 6152586300.00 ns, 6.1526 s/op
+WorkloadActual   3: 1 op, 6144410100.00 ns, 6.1444 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 6140850300.00 ns, 6.1409 s/op
+WorkloadResult   2: 1 op, 6152585000.00 ns, 6.1526 s/op
+WorkloadResult   3: 1 op, 6144408800.00 ns, 6.1444 s/op
+// GC:  1 0 0 71264536 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 29544 has exited with code 0.
+
+Mean = 6.146 s, StdErr = 0.003 s (0.06%), N = 3, StdDev = 0.006 s
+Min = 6.141 s, Q1 = 6.143 s, Median = 6.144 s, Q3 = 6.148 s, Max = 6.153 s
+IQR = 0.006 s, LowerFence = 6.134 s, UpperFence = 6.157 s
+ConfidenceInterval = [6.036 s; 6.256 s] (CI 99.9%), Margin = 0.110 s (1.79% of Mean)
+Skewness = 0.24, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 19 (79,2%) benchmark(s) to run. Estimated finish 2026-11-28 17:58 (0h 19m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=64, DeltaMeters=2000]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 2616 2608 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Kyiv:1000\", BatchSize: 64, DeltaMeters: 2000)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 5 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 209600.00 ns, 209.6000 us/op
+WorkloadJitting  1: 1 op, 3728959500.00 ns, 3.7290 s/op
+
+OverheadWarmup   1: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadWarmup   2: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   3: 1 op, 2100.00 ns, 2.1000 us/op
+OverheadWarmup   4: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadWarmup   5: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadWarmup   6: 1 op, 1300.00 ns, 1.3000 us/op
+
+OverheadActual   1: 1 op, 2000.00 ns, 2.0000 us/op
+OverheadActual   2: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual   3: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadActual   4: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   5: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   6: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   7: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual   8: 1 op, 2000.00 ns, 2.0000 us/op
+OverheadActual   9: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  10: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  11: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  12: 1 op, 1900.00 ns, 1.9000 us/op
+OverheadActual  13: 1 op, 2100.00 ns, 2.1000 us/op
+OverheadActual  14: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  15: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual  16: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual  17: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  18: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  19: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual  20: 1 op, 1200.00 ns, 1.2000 us/op
+
+WorkloadWarmup   1: 1 op, 3922766800.00 ns, 3.9228 s/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 3609516700.00 ns, 3.6095 s/op
+WorkloadActual   2: 1 op, 3615075700.00 ns, 3.6151 s/op
+WorkloadActual   3: 1 op, 3646681200.00 ns, 3.6467 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 3609515250.00 ns, 3.6095 s/op
+WorkloadResult   2: 1 op, 3615074250.00 ns, 3.6151 s/op
+WorkloadResult   3: 1 op, 3646679750.00 ns, 3.6467 s/op
+// GC:  1 0 0 71395248 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 24036 has exited with code 0.
+
+Mean = 3.624 s, StdErr = 0.012 s (0.32%), N = 3, StdDev = 0.020 s
+Min = 3.610 s, Q1 = 3.612 s, Median = 3.615 s, Q3 = 3.631 s, Max = 3.647 s
+IQR = 0.019 s, LowerFence = 3.584 s, UpperFence = 3.659 s
+ConfidenceInterval = [3.258 s; 3.989 s] (CI 99.9%), Margin = 0.366 s (10.09% of Mean)
+Skewness = 0.35, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 18 (75,0%) benchmark(s) to run. Estimated finish 2026-11-28 17:57 (0h 17m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=64, DeltaMeters=8000]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 2640 2572 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Kyiv:1000\", BatchSize: 64, DeltaMeters: 8000)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 6 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 239600.00 ns, 239.6000 us/op
+WorkloadJitting  1: 1 op, 3988470000.00 ns, 3.9885 s/op
+
+OverheadWarmup   1: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadWarmup   2: 1 op, 2100.00 ns, 2.1000 us/op
+OverheadWarmup   3: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadWarmup   4: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   5: 1 op, 900.00 ns, 900.0000 ns/op
+
+OverheadActual   1: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   2: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   3: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual   4: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual   5: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual   6: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   7: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   8: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   9: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  10: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadActual  11: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  12: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  13: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  14: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  15: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  16: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  17: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual  18: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  19: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadActual  20: 1 op, 1700.00 ns, 1.7000 us/op
+
+WorkloadWarmup   1: 1 op, 4089829300.00 ns, 4.0898 s/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 3898997800.00 ns, 3.8990 s/op
+WorkloadActual   2: 1 op, 3905563600.00 ns, 3.9056 s/op
+WorkloadActual   3: 1 op, 3900716000.00 ns, 3.9007 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 3898996500.00 ns, 3.8990 s/op
+WorkloadResult   2: 1 op, 3905562300.00 ns, 3.9056 s/op
+WorkloadResult   3: 1 op, 3900714700.00 ns, 3.9007 s/op
+// GC:  1 0 0 71318384 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 31308 has exited with code 0.
+
+Mean = 3.902 s, StdErr = 0.002 s (0.05%), N = 3, StdDev = 0.003 s
+Min = 3.899 s, Q1 = 3.900 s, Median = 3.901 s, Q3 = 3.903 s, Max = 3.906 s
+IQR = 0.003 s, LowerFence = 3.895 s, UpperFence = 3.908 s
+ConfidenceInterval = [3.840 s; 3.964 s] (CI 99.9%), Margin = 0.062 s (1.59% of Mean)
+Skewness = 0.28, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 17 (70,8%) benchmark(s) to run. Estimated finish 2026-11-28 17:56 (0h 15m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=64, DeltaMeters=32000]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 2496 912 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Kyiv:1000\", BatchSize: 64, DeltaMeters: 32000)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 7 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 217000.00 ns, 217.0000 us/op
+WorkloadJitting  1: 1 op, 5746952100.00 ns, 5.7470 s/op
+
+OverheadWarmup   1: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   2: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadWarmup   3: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   4: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadWarmup   5: 1 op, 1300.00 ns, 1.3000 us/op
+
+OverheadActual   1: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual   2: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual   3: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   4: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   5: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadActual   6: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual   7: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadActual   8: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   9: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  10: 1 op, 2100.00 ns, 2.1000 us/op
+OverheadActual  11: 1 op, 1900.00 ns, 1.9000 us/op
+OverheadActual  12: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  13: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadActual  14: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  15: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  16: 1 op, 2400.00 ns, 2.4000 us/op
+OverheadActual  17: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  18: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadActual  19: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  20: 1 op, 1500.00 ns, 1.5000 us/op
+
+WorkloadWarmup   1: 1 op, 5956681600.00 ns, 5.9567 s/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 5680746400.00 ns, 5.6807 s/op
+WorkloadActual   2: 1 op, 5659336600.00 ns, 5.6593 s/op
+WorkloadActual   3: 1 op, 5691363800.00 ns, 5.6914 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 5680744950.00 ns, 5.6807 s/op
+WorkloadResult   2: 1 op, 5659335150.00 ns, 5.6593 s/op
+WorkloadResult   3: 1 op, 5691362350.00 ns, 5.6914 s/op
+// GC:  1 0 0 71277496 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 29544 has exited with code 0.
+
+Mean = 5.677 s, StdErr = 0.009 s (0.17%), N = 3, StdDev = 0.016 s
+Min = 5.659 s, Q1 = 5.670 s, Median = 5.681 s, Q3 = 5.686 s, Max = 5.691 s
+IQR = 0.016 s, LowerFence = 5.646 s, UpperFence = 5.710 s
+ConfidenceInterval = [5.380 s; 5.975 s] (CI 99.9%), Margin = 0.298 s (5.24% of Mean)
+Skewness = -0.21, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 16 (66,7%) benchmark(s) to run. Estimated finish 2026-11-28 17:56 (0h 14m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=128, DeltaMeters=0]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 1436 2512 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Kyiv:1000\", BatchSize: 128, DeltaMeters: 0)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 8 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 217100.00 ns, 217.1000 us/op
+WorkloadJitting  1: 1 op, 5575282000.00 ns, 5.5753 s/op
+
+OverheadWarmup   1: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   2: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   3: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadWarmup   4: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadWarmup   5: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadWarmup   6: 1 op, 1300.00 ns, 1.3000 us/op
+
+OverheadActual   1: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual   2: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   3: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   4: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   5: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   6: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   7: 1 op, 1900.00 ns, 1.9000 us/op
+OverheadActual   8: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual   9: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  10: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  11: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual  12: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  13: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual  14: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  15: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  16: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  17: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  18: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  19: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  20: 1 op, 1400.00 ns, 1.4000 us/op
+
+WorkloadWarmup   1: 1 op, 5734286300.00 ns, 5.7343 s/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 5504677900.00 ns, 5.5047 s/op
+WorkloadActual   2: 1 op, 5518326700.00 ns, 5.5183 s/op
+WorkloadActual   3: 1 op, 5515242100.00 ns, 5.5152 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 5504676600.00 ns, 5.5047 s/op
+WorkloadResult   2: 1 op, 5518325400.00 ns, 5.5183 s/op
+WorkloadResult   3: 1 op, 5515240800.00 ns, 5.5152 s/op
+// GC:  1 0 0 71220776 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 30688 has exited with code 0.
+
+Mean = 5.513 s, StdErr = 0.004 s (0.07%), N = 3, StdDev = 0.007 s
+Min = 5.505 s, Q1 = 5.510 s, Median = 5.515 s, Q3 = 5.517 s, Max = 5.518 s
+IQR = 0.007 s, LowerFence = 5.500 s, UpperFence = 5.527 s
+ConfidenceInterval = [5.382 s; 5.643 s] (CI 99.9%), Margin = 0.131 s (2.37% of Mean)
+Skewness = -0.31, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 15 (62,5%) benchmark(s) to run. Estimated finish 2026-11-28 17:55 (0h 13m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=128, DeltaMeters=2000]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 2632 1016 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Kyiv:1000\", BatchSize: 128, DeltaMeters: 2000)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 9 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 212200.00 ns, 212.2000 us/op
+WorkloadJitting  1: 1 op, 3898498900.00 ns, 3.8985 s/op
+
+OverheadWarmup   1: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadWarmup   2: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadWarmup   3: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadWarmup   4: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadWarmup   5: 1 op, 2600.00 ns, 2.6000 us/op
+
+OverheadActual   1: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   2: 1 op, 3400.00 ns, 3.4000 us/op
+OverheadActual   3: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadActual   4: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   5: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   6: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual   7: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual   8: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual   9: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  10: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  11: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  12: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  13: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  14: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual  15: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadActual  16: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  17: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadActual  18: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  19: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual  20: 1 op, 1600.00 ns, 1.6000 us/op
+
+WorkloadWarmup   1: 1 op, 3980296900.00 ns, 3.9803 s/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 3761954900.00 ns, 3.7620 s/op
+WorkloadActual   2: 1 op, 3782045500.00 ns, 3.7820 s/op
+WorkloadActual   3: 1 op, 3837098900.00 ns, 3.8371 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 3761953550.00 ns, 3.7620 s/op
+WorkloadResult   2: 1 op, 3782044150.00 ns, 3.7820 s/op
+WorkloadResult   3: 1 op, 3837097550.00 ns, 3.8371 s/op
+// GC:  1 0 0 71291264 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 30508 has exited with code 0.
+
+Mean = 3.794 s, StdErr = 0.022 s (0.59%), N = 3, StdDev = 0.039 s
+Min = 3.762 s, Q1 = 3.772 s, Median = 3.782 s, Q3 = 3.810 s, Max = 3.837 s
+IQR = 0.038 s, LowerFence = 3.716 s, UpperFence = 3.866 s
+ConfidenceInterval = [3.084 s; 4.503 s] (CI 99.9%), Margin = 0.710 s (18.71% of Mean)
+Skewness = 0.27, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 14 (58,3%) benchmark(s) to run. Estimated finish 2026-11-28 17:55 (0h 12m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=128, DeltaMeters=8000]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 1436 1040 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Kyiv:1000\", BatchSize: 128, DeltaMeters: 8000)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 10 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 205300.00 ns, 205.3000 us/op
+WorkloadJitting  1: 1 op, 4123117700.00 ns, 4.1231 s/op
+
+OverheadWarmup   1: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadWarmup   2: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadWarmup   3: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   4: 1 op, 2000.00 ns, 2.0000 us/op
+OverheadWarmup   5: 1 op, 1200.00 ns, 1.2000 us/op
+
+OverheadActual   1: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   2: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   3: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   4: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   5: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   6: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   7: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual   8: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual   9: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  10: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  11: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  12: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  13: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  14: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  15: 1 op, 2300.00 ns, 2.3000 us/op
+OverheadActual  16: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  17: 1 op, 1900.00 ns, 1.9000 us/op
+OverheadActual  18: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  19: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  20: 1 op, 1600.00 ns, 1.6000 us/op
+
+WorkloadWarmup   1: 1 op, 4315621100.00 ns, 4.3156 s/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 4021954100.00 ns, 4.0220 s/op
+WorkloadActual   2: 1 op, 4029307900.00 ns, 4.0293 s/op
+WorkloadActual   3: 1 op, 4038834900.00 ns, 4.0388 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 4021952800.00 ns, 4.0220 s/op
+WorkloadResult   2: 1 op, 4029306600.00 ns, 4.0293 s/op
+WorkloadResult   3: 1 op, 4038833600.00 ns, 4.0388 s/op
+// GC:  1 0 0 71240616 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 6800 has exited with code 0.
+
+Mean = 4.030 s, StdErr = 0.005 s (0.12%), N = 3, StdDev = 0.008 s
+Min = 4.022 s, Q1 = 4.026 s, Median = 4.029 s, Q3 = 4.034 s, Max = 4.039 s
+IQR = 0.008 s, LowerFence = 4.013 s, UpperFence = 4.047 s
+ConfidenceInterval = [3.876 s; 4.184 s] (CI 99.9%), Margin = 0.154 s (3.83% of Mean)
+Skewness = 0.08, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 13 (54,2%) benchmark(s) to run. Estimated finish 2026-11-28 17:54 (0h 11m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=128, DeltaMeters=32000]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 1800 1812 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Kyiv:1000\", BatchSize: 128, DeltaMeters: 32000)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 11 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 210900.00 ns, 210.9000 us/op
+WorkloadJitting  1: 1 op, 5429396100.00 ns, 5.4294 s/op
+
+OverheadWarmup   1: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadWarmup   2: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   3: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadWarmup   4: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   5: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   6: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadWarmup   7: 1 op, 2000.00 ns, 2.0000 us/op
+OverheadWarmup   8: 1 op, 1300.00 ns, 1.3000 us/op
+
+OverheadActual   1: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   2: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual   3: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual   4: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   5: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   6: 1 op, 1900.00 ns, 1.9000 us/op
+OverheadActual   7: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual   8: 1 op, 2000.00 ns, 2.0000 us/op
+OverheadActual   9: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  10: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  11: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  12: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadActual  13: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  14: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual  15: 1 op, 2100.00 ns, 2.1000 us/op
+OverheadActual  16: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  17: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  18: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  19: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  20: 1 op, 1300.00 ns, 1.3000 us/op
+
+WorkloadWarmup   1: 1 op, 5561586500.00 ns, 5.5616 s/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 5352042000.00 ns, 5.3520 s/op
+WorkloadActual   2: 1 op, 5357424900.00 ns, 5.3574 s/op
+WorkloadActual   3: 1 op, 5389329200.00 ns, 5.3893 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 5352040600.00 ns, 5.3520 s/op
+WorkloadResult   2: 1 op, 5357423500.00 ns, 5.3574 s/op
+WorkloadResult   3: 1 op, 5389327800.00 ns, 5.3893 s/op
+// GC:  1 0 0 71227496 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 30836 has exited with code 0.
+
+Mean = 5.366 s, StdErr = 0.012 s (0.22%), N = 3, StdDev = 0.020 s
+Min = 5.352 s, Q1 = 5.355 s, Median = 5.357 s, Q3 = 5.373 s, Max = 5.389 s
+IQR = 0.019 s, LowerFence = 5.327 s, UpperFence = 5.401 s
+ConfidenceInterval = [4.999 s; 5.734 s] (CI 99.9%), Margin = 0.368 s (6.85% of Mean)
+Skewness = 0.35, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 12 (50,0%) benchmark(s) to run. Estimated finish 2026-11-28 17:54 (0h 10m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=16, DeltaMeters=0]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 664 1112 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Ukraine:100\", BatchSize: 16, DeltaMeters: 0)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 12 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 191300.00 ns, 191.3000 us/op
+WorkloadJitting  1: 1 op, 224830286400.00 ns, 3.7472 m/op
+
+OverheadWarmup   1: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadWarmup   2: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadWarmup   3: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadWarmup   4: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadWarmup   5: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadWarmup   6: 1 op, 2400.00 ns, 2.4000 us/op
+OverheadWarmup   7: 1 op, 1200.00 ns, 1.2000 us/op
+
+OverheadActual   1: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadActual   2: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   3: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   4: 1 op, 2200.00 ns, 2.2000 us/op
+OverheadActual   5: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   6: 1 op, 1900.00 ns, 1.9000 us/op
+OverheadActual   7: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   8: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   9: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual  10: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  11: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  12: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  13: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  14: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  15: 1 op, 2700.00 ns, 2.7000 us/op
+OverheadActual  16: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  17: 1 op, 2600.00 ns, 2.6000 us/op
+OverheadActual  18: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  19: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadActual  20: 1 op, 1200.00 ns, 1.2000 us/op
+
+WorkloadWarmup   1: 1 op, 225031906700.00 ns, 3.7505 m/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 224743216400.00 ns, 3.7457 m/op
+WorkloadActual   2: 1 op, 224951732600.00 ns, 3.7492 m/op
+WorkloadActual   3: 1 op, 224678531600.00 ns, 3.7446 m/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 224743215150.00 ns, 3.7457 m/op
+WorkloadResult   2: 1 op, 224951731350.00 ns, 3.7492 m/op
+WorkloadResult   3: 1 op, 224678530350.00 ns, 3.7446 m/op
+// GC:  0 0 0 206703352 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 6708 has exited with code 0.
+
+Mean = 3.747 m, StdErr = 0.001 m (0.04%), N = 3, StdDev = 0.002 m
+Min = 3.745 m, Q1 = 3.745 m, Median = 3.746 m, Q3 = 3.747 m, Max = 3.749 m
+IQR = 0.002 m, LowerFence = 3.742 m, UpperFence = 3.751 m
+ConfidenceInterval = [3.703 m; 3.790 m] (CI 99.9%), Margin = 0.043 m (1.16% of Mean)
+Skewness = 0.3, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 11 (45,8%) benchmark(s) to run. Estimated finish 2026-11-28 18:37 (0h 28m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=16, DeltaMeters=2000]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 1784 2628 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Ukraine:100\", BatchSize: 16, DeltaMeters: 2000)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 13 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 204600.00 ns, 204.6000 us/op
+WorkloadJitting  1: 1 op, 9684598000.00 ns, 9.6846 s/op
+
+OverheadWarmup   1: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadWarmup   2: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadWarmup   3: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   4: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadWarmup   5: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   6: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadWarmup   7: 1 op, 1100.00 ns, 1.1000 us/op
+
+OverheadActual   1: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   2: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   3: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   4: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual   5: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   6: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   7: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual   8: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual   9: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  10: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  11: 1 op, 2400.00 ns, 2.4000 us/op
+OverheadActual  12: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  13: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual  14: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual  15: 1 op, 900.00 ns, 900.0000 ns/op
+OverheadActual  16: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadActual  17: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  18: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  19: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  20: 1 op, 1200.00 ns, 1.2000 us/op
+
+WorkloadWarmup   1: 1 op, 9696225000.00 ns, 9.6962 s/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 9506529200.00 ns, 9.5065 s/op
+WorkloadActual   2: 1 op, 9716744600.00 ns, 9.7167 s/op
+WorkloadActual   3: 1 op, 9513921600.00 ns, 9.5139 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 9506527950.00 ns, 9.5065 s/op
+WorkloadResult   2: 1 op, 9716743350.00 ns, 9.7167 s/op
+WorkloadResult   3: 1 op, 9513920350.00 ns, 9.5139 s/op
+// GC:  0 0 0 207816248 1
+// Threading:  0 2 1
+
+// AfterAll
+// Benchmark Process 16944 has exited with code 0.
+
+Mean = 9.579 s, StdErr = 0.069 s (0.72%), N = 3, StdDev = 0.119 s
+Min = 9.507 s, Q1 = 9.510 s, Median = 9.514 s, Q3 = 9.615 s, Max = 9.717 s
+IQR = 0.105 s, LowerFence = 9.353 s, UpperFence = 9.773 s
+ConfidenceInterval = [7.403 s; 11.755 s] (CI 99.9%), Margin = 2.176 s (22.72% of Mean)
+Skewness = 0.38, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 10 (41,7%) benchmark(s) to run. Estimated finish 2026-11-28 18:36 (0h 26m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=16, DeltaMeters=8000]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 2636 1956 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Ukraine:100\", BatchSize: 16, DeltaMeters: 8000)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 14 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 207100.00 ns, 207.1000 us/op
+WorkloadJitting  1: 1 op, 9022158600.00 ns, 9.0222 s/op
+
+OverheadWarmup   1: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadWarmup   2: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   3: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadWarmup   4: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadWarmup   5: 1 op, 1100.00 ns, 1.1000 us/op
+
+OverheadActual   1: 1 op, 2300.00 ns, 2.3000 us/op
+OverheadActual   2: 1 op, 900.00 ns, 900.0000 ns/op
+OverheadActual   3: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadActual   4: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   5: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   6: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   7: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   8: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   9: 1 op, 800.00 ns, 800.0000 ns/op
+OverheadActual  10: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  11: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  12: 1 op, 2400.00 ns, 2.4000 us/op
+OverheadActual  13: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  14: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual  15: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  16: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  17: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  18: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  19: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadActual  20: 1 op, 1000.00 ns, 1.0000 us/op
+
+WorkloadWarmup   1: 1 op, 9320378600.00 ns, 9.3204 s/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 8901006000.00 ns, 8.9010 s/op
+WorkloadActual   2: 1 op, 9199401200.00 ns, 9.1994 s/op
+WorkloadActual   3: 1 op, 9343026600.00 ns, 9.3430 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 8901004800.00 ns, 8.9010 s/op
+WorkloadResult   2: 1 op, 9199400000.00 ns, 9.1994 s/op
+WorkloadResult   3: 1 op, 9343025400.00 ns, 9.3430 s/op
+// GC:  0 0 0 207306912 1
+// Threading:  0 1 1
+
+// AfterAll
+// Benchmark Process 13240 has exited with code 0.
+
+Mean = 9.148 s, StdErr = 0.130 s (1.42%), N = 3, StdDev = 0.225 s
+Min = 8.901 s, Q1 = 9.050 s, Median = 9.199 s, Q3 = 9.271 s, Max = 9.343 s
+IQR = 0.221 s, LowerFence = 8.719 s, UpperFence = 9.603 s
+ConfidenceInterval = [5.034 s; 13.261 s] (CI 99.9%), Margin = 4.114 s (44.97% of Mean)
+Skewness = -0.22, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 9 (37,5%) benchmark(s) to run. Estimated finish 2026-11-28 18:35 (0h 23m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=16, DeltaMeters=32000]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 2628 1436 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Ukraine:100\", BatchSize: 16, DeltaMeters: 32000)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 15 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 204500.00 ns, 204.5000 us/op
+WorkloadJitting  1: 1 op, 15144436300.00 ns, 15.1444 s/op
+
+OverheadWarmup   1: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadWarmup   2: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadWarmup   3: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadWarmup   4: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadWarmup   5: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   6: 1 op, 1900.00 ns, 1.9000 us/op
+
+OverheadActual   1: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual   2: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   3: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   4: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   5: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   6: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadActual   7: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual   8: 1 op, 2000.00 ns, 2.0000 us/op
+OverheadActual   9: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  10: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  11: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  12: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  13: 1 op, 900.00 ns, 900.0000 ns/op
+OverheadActual  14: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  15: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadActual  16: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  17: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  18: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  19: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual  20: 1 op, 1200.00 ns, 1.2000 us/op
+
+WorkloadWarmup   1: 1 op, 15114886100.00 ns, 15.1149 s/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 14895359300.00 ns, 14.8954 s/op
+WorkloadActual   2: 1 op, 15197715200.00 ns, 15.1977 s/op
+WorkloadActual   3: 1 op, 14927497500.00 ns, 14.9275 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 14895358100.00 ns, 14.8954 s/op
+WorkloadResult   2: 1 op, 15197714000.00 ns, 15.1977 s/op
+WorkloadResult   3: 1 op, 14927496300.00 ns, 14.9275 s/op
+// GC:  0 0 0 206985952 1
+// Threading:  0 1 1
+
+// AfterAll
+// Benchmark Process 31384 has exited with code 0.
+
+Mean = 15.007 s, StdErr = 0.096 s (0.64%), N = 3, StdDev = 0.166 s
+Min = 14.895 s, Q1 = 14.911 s, Median = 14.927 s, Q3 = 15.063 s, Max = 15.198 s
+IQR = 0.151 s, LowerFence = 14.685 s, UpperFence = 15.289 s
+ConfidenceInterval = [11.977 s; 18.037 s] (CI 99.9%), Margin = 3.030 s (20.19% of Mean)
+Skewness = 0.37, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 8 (33,3%) benchmark(s) to run. Estimated finish 2026-11-28 18:36 (0h 20m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=64, DeltaMeters=0]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 2628 1436 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Ukraine:100\", BatchSize: 64, DeltaMeters: 0)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 16 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 194900.00 ns, 194.9000 us/op
+WorkloadJitting  1: 1 op, 111374476200.00 ns, 1.8562 m/op
+
+OverheadWarmup   1: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadWarmup   2: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   3: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   4: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadWarmup   5: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadWarmup   6: 1 op, 1300.00 ns, 1.3000 us/op
+
+OverheadActual   1: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   2: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   3: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   4: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual   5: 1 op, 3100.00 ns, 3.1000 us/op
+OverheadActual   6: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual   7: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadActual   8: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual   9: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual  10: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  11: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  12: 1 op, 1900.00 ns, 1.9000 us/op
+OverheadActual  13: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  14: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadActual  15: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  16: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  17: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  18: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  19: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  20: 1 op, 1200.00 ns, 1.2000 us/op
+
+WorkloadWarmup   1: 1 op, 111649479900.00 ns, 1.8608 m/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 111636288800.00 ns, 1.8606 m/op
+WorkloadActual   2: 1 op, 111737739700.00 ns, 1.8623 m/op
+WorkloadActual   3: 1 op, 111806694100.00 ns, 1.8634 m/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 111636287400.00 ns, 1.8606 m/op
+WorkloadResult   2: 1 op, 111737738300.00 ns, 1.8623 m/op
+WorkloadResult   3: 1 op, 111806692700.00 ns, 1.8634 m/op
+// GC:  0 0 0 206655672 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 30152 has exited with code 0.
+
+Mean = 1.862 m, StdErr = 0.001 m (0.04%), N = 3, StdDev = 0.001 m
+Min = 1.861 m, Q1 = 1.861 m, Median = 1.862 m, Q3 = 1.863 m, Max = 1.863 m
+IQR = 0.001 m, LowerFence = 1.859 m, UpperFence = 1.865 m
+ConfidenceInterval = [1.836 m; 1.888 m] (CI 99.9%), Margin = 0.026 m (1.40% of Mean)
+Skewness = -0.12, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 7 (29,2%) benchmark(s) to run. Estimated finish 2026-11-28 18:50 (0h 22m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=64, DeltaMeters=2000]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 1456 2668 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Ukraine:100\", BatchSize: 64, DeltaMeters: 2000)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 17 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 207900.00 ns, 207.9000 us/op
+WorkloadJitting  1: 1 op, 7251497200.00 ns, 7.2515 s/op
+
+OverheadWarmup   1: 1 op, 2300.00 ns, 2.3000 us/op
+OverheadWarmup   2: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   3: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   4: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadWarmup   5: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadWarmup   6: 1 op, 2200.00 ns, 2.2000 us/op
+
+OverheadActual   1: 1 op, 900.00 ns, 900.0000 ns/op
+OverheadActual   2: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   3: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   4: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   5: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   6: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual   7: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   8: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual   9: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual  10: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  11: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  12: 1 op, 2000.00 ns, 2.0000 us/op
+OverheadActual  13: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual  14: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  15: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  16: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadActual  17: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  18: 1 op, 2200.00 ns, 2.2000 us/op
+OverheadActual  19: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  20: 1 op, 1400.00 ns, 1.4000 us/op
+
+WorkloadWarmup   1: 1 op, 7373217500.00 ns, 7.3732 s/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 7111975100.00 ns, 7.1120 s/op
+WorkloadActual   2: 1 op, 7150112400.00 ns, 7.1501 s/op
+WorkloadActual   3: 1 op, 7118590300.00 ns, 7.1186 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 7111973800.00 ns, 7.1120 s/op
+WorkloadResult   2: 1 op, 7150111100.00 ns, 7.1501 s/op
+WorkloadResult   3: 1 op, 7118589000.00 ns, 7.1186 s/op
+// GC:  0 0 0 206931080 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 30756 has exited with code 0.
+
+Mean = 7.127 s, StdErr = 0.012 s (0.17%), N = 3, StdDev = 0.020 s
+Min = 7.112 s, Q1 = 7.115 s, Median = 7.119 s, Q3 = 7.134 s, Max = 7.150 s
+IQR = 0.019 s, LowerFence = 7.087 s, UpperFence = 7.163 s
+ConfidenceInterval = [6.755 s; 7.499 s] (CI 99.9%), Margin = 0.372 s (5.22% of Mean)
+Skewness = 0.34, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 6 (25,0%) benchmark(s) to run. Estimated finish 2026-11-28 18:48 (0h 18m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=64, DeltaMeters=8000]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 2732 1784 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Ukraine:100\", BatchSize: 64, DeltaMeters: 8000)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 18 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 214800.00 ns, 214.8000 us/op
+WorkloadJitting  1: 1 op, 8831375400.00 ns, 8.8314 s/op
+
+OverheadWarmup   1: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadWarmup   2: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadWarmup   3: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadWarmup   4: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadWarmup   5: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadWarmup   6: 1 op, 2000.00 ns, 2.0000 us/op
+OverheadWarmup   7: 1 op, 1000.00 ns, 1.0000 us/op
+
+OverheadActual   1: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadActual   2: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   3: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual   4: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual   5: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   6: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   7: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadActual   8: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   9: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadActual  10: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  11: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  12: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadActual  13: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadActual  14: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  15: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadActual  16: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  17: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  18: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual  19: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  20: 1 op, 1100.00 ns, 1.1000 us/op
+
+WorkloadWarmup   1: 1 op, 9002734900.00 ns, 9.0027 s/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 8735851200.00 ns, 8.7359 s/op
+WorkloadActual   2: 1 op, 8742008100.00 ns, 8.7420 s/op
+WorkloadActual   3: 1 op, 8749018900.00 ns, 8.7490 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 8735850100.00 ns, 8.7359 s/op
+WorkloadResult   2: 1 op, 8742007000.00 ns, 8.7420 s/op
+WorkloadResult   3: 1 op, 8749017800.00 ns, 8.7490 s/op
+// GC:  0 0 0 206836840 1
+// Threading:  0 1 1
+
+// AfterAll
+// Benchmark Process 30768 has exited with code 0.
+
+Mean = 8.742 s, StdErr = 0.004 s (0.04%), N = 3, StdDev = 0.007 s
+Min = 8.736 s, Q1 = 8.739 s, Median = 8.742 s, Q3 = 8.746 s, Max = 8.749 s
+IQR = 0.007 s, LowerFence = 8.729 s, UpperFence = 8.755 s
+ConfidenceInterval = [8.622 s; 8.862 s] (CI 99.9%), Margin = 0.120 s (1.37% of Mean)
+Skewness = 0.04, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 5 (20,8%) benchmark(s) to run. Estimated finish 2026-11-28 18:47 (0h 15m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=64, DeltaMeters=32000]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 948 2536 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Ukraine:100\", BatchSize: 64, DeltaMeters: 32000)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 19 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 235400.00 ns, 235.4000 us/op
+WorkloadJitting  1: 1 op, 16945377200.00 ns, 16.9454 s/op
+
+OverheadWarmup   1: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   2: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadWarmup   3: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadWarmup   4: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadWarmup   5: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   6: 1 op, 1900.00 ns, 1.9000 us/op
+OverheadWarmup   7: 1 op, 1700.00 ns, 1.7000 us/op
+
+OverheadActual   1: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   2: 1 op, 2000.00 ns, 2.0000 us/op
+OverheadActual   3: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadActual   4: 1 op, 3100.00 ns, 3.1000 us/op
+OverheadActual   5: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   6: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   7: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual   8: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   9: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadActual  10: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  11: 1 op, 1000.00 ns, 1.0000 us/op
+OverheadActual  12: 1 op, 2300.00 ns, 2.3000 us/op
+OverheadActual  13: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual  14: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  15: 1 op, 2200.00 ns, 2.2000 us/op
+OverheadActual  16: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadActual  17: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  18: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadActual  19: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadActual  20: 1 op, 1500.00 ns, 1.5000 us/op
+
+WorkloadWarmup   1: 1 op, 17128436700.00 ns, 17.1284 s/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 16885343300.00 ns, 16.8853 s/op
+WorkloadActual   2: 1 op, 16905121900.00 ns, 16.9051 s/op
+WorkloadActual   3: 1 op, 16953347600.00 ns, 16.9533 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 16885341800.00 ns, 16.8853 s/op
+WorkloadResult   2: 1 op, 16905120400.00 ns, 16.9051 s/op
+WorkloadResult   3: 1 op, 16953346100.00 ns, 16.9533 s/op
+// GC:  0 0 0 206698720 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 4312 has exited with code 0.
+
+Mean = 16.915 s, StdErr = 0.020 s (0.12%), N = 3, StdDev = 0.035 s
+Min = 16.885 s, Q1 = 16.895 s, Median = 16.905 s, Q3 = 16.929 s, Max = 16.953 s
+IQR = 0.034 s, LowerFence = 16.844 s, UpperFence = 16.980 s
+ConfidenceInterval = [16.276 s; 17.553 s] (CI 99.9%), Margin = 0.638 s (3.77% of Mean)
+Skewness = 0.25, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 4 (16,7%) benchmark(s) to run. Estimated finish 2026-11-28 18:47 (0h 12m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=128, DeltaMeters=0]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 1100 668 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Ukraine:100\", BatchSize: 128, DeltaMeters: 0)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 20 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 202100.00 ns, 202.1000 us/op
+WorkloadJitting  1: 1 op, 105732753900.00 ns, 1.7622 m/op
+
+OverheadWarmup   1: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   2: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadWarmup   3: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadWarmup   4: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   5: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadWarmup   6: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadWarmup   7: 1 op, 1300.00 ns, 1.3000 us/op
+
+OverheadActual   1: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   2: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual   3: 1 op, 1900.00 ns, 1.9000 us/op
+OverheadActual   4: 1 op, 1900.00 ns, 1.9000 us/op
+OverheadActual   5: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadActual   6: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   7: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   8: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   9: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  10: 1 op, 2200.00 ns, 2.2000 us/op
+OverheadActual  11: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  12: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  13: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual  14: 1 op, 2100.00 ns, 2.1000 us/op
+OverheadActual  15: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  16: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  17: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  18: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  19: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  20: 1 op, 1600.00 ns, 1.6000 us/op
+
+WorkloadWarmup   1: 1 op, 105979785900.00 ns, 1.7663 m/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 106160233800.00 ns, 1.7693 m/op
+WorkloadActual   2: 1 op, 106484993300.00 ns, 1.7747 m/op
+WorkloadActual   3: 1 op, 106552815700.00 ns, 1.7759 m/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 106160232400.00 ns, 1.7693 m/op
+WorkloadResult   2: 1 op, 106484991900.00 ns, 1.7747 m/op
+WorkloadResult   3: 1 op, 106552814300.00 ns, 1.7759 m/op
+// GC:  0 0 0 206629784 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 20536 has exited with code 0.
+
+Mean = 1.773 m, StdErr = 0.002 m (0.11%), N = 3, StdDev = 0.003 m
+Min = 1.769 m, Q1 = 1.772 m, Median = 1.775 m, Q3 = 1.775 m, Max = 1.776 m
+IQR = 0.003 m, LowerFence = 1.767 m, UpperFence = 1.780 m
+ConfidenceInterval = [1.710 m; 1.837 m] (CI 99.9%), Margin = 0.064 m (3.60% of Mean)
+Skewness = -0.34, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 3 (12,5%) benchmark(s) to run. Estimated finish 2026-11-28 18:57 (0h 10m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=128, DeltaMeters=2000]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 2484 2460 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Ukraine:100\", BatchSize: 128, DeltaMeters: 2000)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 21 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 269300.00 ns, 269.3000 us/op
+WorkloadJitting  1: 1 op, 8706109900.00 ns, 8.7061 s/op
+
+OverheadWarmup   1: 1 op, 2200.00 ns, 2.2000 us/op
+OverheadWarmup   2: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadWarmup   3: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadWarmup   4: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   5: 1 op, 2000.00 ns, 2.0000 us/op
+OverheadWarmup   6: 1 op, 1300.00 ns, 1.3000 us/op
+
+OverheadActual   1: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual   2: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   3: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   4: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   5: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   6: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   7: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   8: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   9: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual  10: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  11: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  12: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  13: 1 op, 800.00 ns, 800.0000 ns/op
+OverheadActual  14: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  15: 1 op, 1900.00 ns, 1.9000 us/op
+OverheadActual  16: 1 op, 2000.00 ns, 2.0000 us/op
+OverheadActual  17: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  18: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  19: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual  20: 1 op, 1100.00 ns, 1.1000 us/op
+
+WorkloadWarmup   1: 1 op, 8769280300.00 ns, 8.7693 s/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 8599417300.00 ns, 8.5994 s/op
+WorkloadActual   2: 1 op, 8617927300.00 ns, 8.6179 s/op
+WorkloadActual   3: 1 op, 8621374200.00 ns, 8.6214 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 8599416000.00 ns, 8.5994 s/op
+WorkloadResult   2: 1 op, 8617926000.00 ns, 8.6179 s/op
+WorkloadResult   3: 1 op, 8621372900.00 ns, 8.6214 s/op
+// GC:  0 0 0 206787768 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 28376 has exited with code 0.
+
+Mean = 8.613 s, StdErr = 0.007 s (0.08%), N = 3, StdDev = 0.012 s
+Min = 8.599 s, Q1 = 8.609 s, Median = 8.618 s, Q3 = 8.620 s, Max = 8.621 s
+IQR = 0.011 s, LowerFence = 8.592 s, UpperFence = 8.636 s
+ConfidenceInterval = [8.397 s; 8.828 s] (CI 99.9%), Margin = 0.215 s (2.50% of Mean)
+Skewness = -0.35, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 2 (8,3%) benchmark(s) to run. Estimated finish 2026-11-28 18:56 (0h 6m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=128, DeltaMeters=8000]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 2444 2448 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Ukraine:100\", BatchSize: 128, DeltaMeters: 8000)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 22 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 199200.00 ns, 199.2000 us/op
+WorkloadJitting  1: 1 op, 11600078200.00 ns, 11.6001 s/op
+
+OverheadWarmup   1: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   2: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadWarmup   3: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadWarmup   4: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadWarmup   5: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadWarmup   6: 1 op, 1600.00 ns, 1.6000 us/op
+
+OverheadActual   1: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   2: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   3: 1 op, 2400.00 ns, 2.4000 us/op
+OverheadActual   4: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual   5: 1 op, 2000.00 ns, 2.0000 us/op
+OverheadActual   6: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual   7: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   8: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   9: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  10: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  11: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual  12: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  13: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  14: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual  15: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual  16: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadActual  17: 1 op, 2300.00 ns, 2.3000 us/op
+OverheadActual  18: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  19: 1 op, 1800.00 ns, 1.8000 us/op
+OverheadActual  20: 1 op, 1300.00 ns, 1.3000 us/op
+
+WorkloadWarmup   1: 1 op, 11672957500.00 ns, 11.6730 s/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 11557731700.00 ns, 11.5577 s/op
+WorkloadActual   2: 1 op, 11555714700.00 ns, 11.5557 s/op
+WorkloadActual   3: 1 op, 11554149200.00 ns, 11.5541 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 11557730300.00 ns, 11.5577 s/op
+WorkloadResult   2: 1 op, 11555713300.00 ns, 11.5557 s/op
+WorkloadResult   3: 1 op, 11554147800.00 ns, 11.5541 s/op
+// GC:  0 0 0 206697856 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 27412 has exited with code 0.
+
+Mean = 11.556 s, StdErr = 0.001 s (0.01%), N = 3, StdDev = 0.002 s
+Min = 11.554 s, Q1 = 11.555 s, Median = 11.556 s, Q3 = 11.557 s, Max = 11.558 s
+IQR = 0.002 s, LowerFence = 11.552 s, UpperFence = 11.559 s
+ConfidenceInterval = [11.523 s; 11.589 s] (CI 99.9%), Margin = 0.033 s (0.28% of Mean)
+Skewness = 0.08, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 1 (4,2%) benchmark(s) to run. Estimated finish 2026-11-28 18:55 (0h 3m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: Висока продуктивність)
+// **************************
+// Benchmark: RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=128, DeltaMeters=32000]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Benchmarks-Job-FEWCWF-1.dll --anonymousPipes 2360 2368 --benchmarkName "Benchmarks.Cases.RoadMatrixGpuParametersBenchmark.GpuMatrix(Case: \"Ukraine:100\", BatchSize: 128, DeltaMeters: 32000)" --job "InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1" --benchmarkId 23 in D:\CSharpProjects\CVRPTW\Benchmarks\bin\Release\net10.0\Benchmarks-Job-FEWCWF-1\bin\Release\net10.0
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1)
+
+OverheadJitting  1: 1 op, 219000.00 ns, 219.0000 us/op
+WorkloadJitting  1: 1 op, 22795000300.00 ns, 22.7950 s/op
+
+OverheadWarmup   1: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadWarmup   2: 1 op, 1600.00 ns, 1.6000 us/op
+OverheadWarmup   3: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadWarmup   4: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadWarmup   5: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadWarmup   6: 1 op, 1300.00 ns, 1.3000 us/op
+
+OverheadActual   1: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadActual   2: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   3: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual   4: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual   5: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual   6: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   7: 1 op, 1200.00 ns, 1.2000 us/op
+OverheadActual   8: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadActual   9: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  10: 1 op, 2000.00 ns, 2.0000 us/op
+OverheadActual  11: 1 op, 1500.00 ns, 1.5000 us/op
+OverheadActual  12: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  13: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  14: 1 op, 2000.00 ns, 2.0000 us/op
+OverheadActual  15: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  16: 1 op, 1700.00 ns, 1.7000 us/op
+OverheadActual  17: 1 op, 1400.00 ns, 1.4000 us/op
+OverheadActual  18: 1 op, 1100.00 ns, 1.1000 us/op
+OverheadActual  19: 1 op, 1300.00 ns, 1.3000 us/op
+OverheadActual  20: 1 op, 1100.00 ns, 1.1000 us/op
+
+WorkloadWarmup   1: 1 op, 22926053400.00 ns, 22.9261 s/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 22750691600.00 ns, 22.7507 s/op
+WorkloadActual   2: 1 op, 22804108700.00 ns, 22.8041 s/op
+WorkloadActual   3: 1 op, 22807678000.00 ns, 22.8077 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 22750690300.00 ns, 22.7507 s/op
+WorkloadResult   2: 1 op, 22804107400.00 ns, 22.8041 s/op
+WorkloadResult   3: 1 op, 22807676700.00 ns, 22.8077 s/op
+// GC:  0 0 0 206672080 1
+// Threading:  0 1 1
+
+// AfterAll
+// Benchmark Process 6240 has exited with code 0.
+
+Mean = 22.787 s, StdErr = 0.018 s (0.08%), N = 3, StdDev = 0.032 s
+Min = 22.751 s, Q1 = 22.777 s, Median = 22.804 s, Q3 = 22.806 s, Max = 22.808 s
+IQR = 0.028 s, LowerFence = 22.735 s, UpperFence = 22.849 s
+ConfidenceInterval = [22.205 s; 23.370 s] (CI 99.9%), Margin = 0.582 s (2.56% of Mean)
+Skewness = -0.38, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 0 (0,0%) benchmark(s) to run. Estimated finish 2026-11-28 18:55 (0h 0m from now) **
+Successfully reverted power plan (GUID: 27fa6203-3987-4dcc-918d-748559d549ec FriendlyName: Performance)
+// ***** BenchmarkRunner: Finish  *****
+
+// * Export *
+  BenchmarkDotNet.Artifacts\results\Benchmarks.Cases.RoadMatrixGpuParametersBenchmark-report.csv
+  BenchmarkDotNet.Artifacts\results\Benchmarks.Cases.RoadMatrixGpuParametersBenchmark-report-github.md
+  BenchmarkDotNet.Artifacts\results\Benchmarks.Cases.RoadMatrixGpuParametersBenchmark-report.html
+
+// * Detailed results *
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=64, DeltaMeters=2000]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 3.624 s, StdErr = 0.012 s (0.32%), N = 3, StdDev = 0.020 s
+Min = 3.610 s, Q1 = 3.612 s, Median = 3.615 s, Q3 = 3.631 s, Max = 3.647 s
+IQR = 0.019 s, LowerFence = 3.584 s, UpperFence = 3.659 s
+ConfidenceInterval = [3.258 s; 3.989 s] (CI 99.9%), Margin = 0.366 s (10.09% of Mean)
+Skewness = 0.35, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[3.591 s ; 3.648 s) | @@@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=128, DeltaMeters=2000]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 3.794 s, StdErr = 0.022 s (0.59%), N = 3, StdDev = 0.039 s
+Min = 3.762 s, Q1 = 3.772 s, Median = 3.782 s, Q3 = 3.810 s, Max = 3.837 s
+IQR = 0.038 s, LowerFence = 3.716 s, UpperFence = 3.866 s
+ConfidenceInterval = [3.084 s; 4.503 s] (CI 99.9%), Margin = 0.710 s (18.71% of Mean)
+Skewness = 0.27, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[3.734 s ; 3.873 s) | @@@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=64, DeltaMeters=8000]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 3.902 s, StdErr = 0.002 s (0.05%), N = 3, StdDev = 0.003 s
+Min = 3.899 s, Q1 = 3.900 s, Median = 3.901 s, Q3 = 3.903 s, Max = 3.906 s
+IQR = 0.003 s, LowerFence = 3.895 s, UpperFence = 3.908 s
+ConfidenceInterval = [3.840 s; 3.964 s] (CI 99.9%), Margin = 0.062 s (1.59% of Mean)
+Skewness = 0.28, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[3.896 s ; 3.909 s) | @@@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=128, DeltaMeters=8000]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 4.030 s, StdErr = 0.005 s (0.12%), N = 3, StdDev = 0.008 s
+Min = 4.022 s, Q1 = 4.026 s, Median = 4.029 s, Q3 = 4.034 s, Max = 4.039 s
+IQR = 0.008 s, LowerFence = 4.013 s, UpperFence = 4.047 s
+ConfidenceInterval = [3.876 s; 4.184 s] (CI 99.9%), Margin = 0.154 s (3.83% of Mean)
+Skewness = 0.08, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[4.014 s ; 4.047 s) | @@@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=16, DeltaMeters=8000]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 4.840 s, StdErr = 0.005 s (0.11%), N = 3, StdDev = 0.009 s
+Min = 4.832 s, Q1 = 4.835 s, Median = 4.838 s, Q3 = 4.844 s, Max = 4.850 s
+IQR = 0.009 s, LowerFence = 4.821 s, UpperFence = 4.858 s
+ConfidenceInterval = [4.671 s; 5.008 s] (CI 99.9%), Margin = 0.169 s (3.48% of Mean)
+Skewness = 0.18, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[4.823 s ; 4.858 s) | @@@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=16, DeltaMeters=2000]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 5.182 s, StdErr = 0.001 s (0.02%), N = 3, StdDev = 0.001 s
+Min = 5.181 s, Q1 = 5.181 s, Median = 5.182 s, Q3 = 5.183 s, Max = 5.184 s
+IQR = 0.001 s, LowerFence = 5.179 s, UpperFence = 5.185 s
+ConfidenceInterval = [5.155 s; 5.209 s] (CI 99.9%), Margin = 0.027 s (0.52% of Mean)
+Skewness = -0.09, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[5.179 s ; 5.185 s) | @@@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=128, DeltaMeters=32000]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 5.366 s, StdErr = 0.012 s (0.22%), N = 3, StdDev = 0.020 s
+Min = 5.352 s, Q1 = 5.355 s, Median = 5.357 s, Q3 = 5.373 s, Max = 5.389 s
+IQR = 0.019 s, LowerFence = 5.327 s, UpperFence = 5.401 s
+ConfidenceInterval = [4.999 s; 5.734 s] (CI 99.9%), Margin = 0.368 s (6.85% of Mean)
+Skewness = 0.35, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[5.334 s ; 5.408 s) | @@@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=128, DeltaMeters=0]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 5.513 s, StdErr = 0.004 s (0.07%), N = 3, StdDev = 0.007 s
+Min = 5.505 s, Q1 = 5.510 s, Median = 5.515 s, Q3 = 5.517 s, Max = 5.518 s
+IQR = 0.007 s, LowerFence = 5.500 s, UpperFence = 5.527 s
+ConfidenceInterval = [5.382 s; 5.643 s] (CI 99.9%), Margin = 0.131 s (2.37% of Mean)
+Skewness = -0.31, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[5.498 s ; 5.525 s) | @@@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=64, DeltaMeters=32000]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 5.677 s, StdErr = 0.009 s (0.17%), N = 3, StdDev = 0.016 s
+Min = 5.659 s, Q1 = 5.670 s, Median = 5.681 s, Q3 = 5.686 s, Max = 5.691 s
+IQR = 0.016 s, LowerFence = 5.646 s, UpperFence = 5.710 s
+ConfidenceInterval = [5.380 s; 5.975 s] (CI 99.9%), Margin = 0.298 s (5.24% of Mean)
+Skewness = -0.21, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[5.644 s ; 5.706 s) | @@@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=64, DeltaMeters=0]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 6.146 s, StdErr = 0.003 s (0.06%), N = 3, StdDev = 0.006 s
+Min = 6.141 s, Q1 = 6.143 s, Median = 6.144 s, Q3 = 6.148 s, Max = 6.153 s
+IQR = 0.006 s, LowerFence = 6.134 s, UpperFence = 6.157 s
+ConfidenceInterval = [6.036 s; 6.256 s] (CI 99.9%), Margin = 0.110 s (1.79% of Mean)
+Skewness = 0.24, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[6.135 s ; 6.158 s) | @@@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=64, DeltaMeters=2000]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 7.127 s, StdErr = 0.012 s (0.17%), N = 3, StdDev = 0.020 s
+Min = 7.112 s, Q1 = 7.115 s, Median = 7.119 s, Q3 = 7.134 s, Max = 7.150 s
+IQR = 0.019 s, LowerFence = 7.087 s, UpperFence = 7.163 s
+ConfidenceInterval = [6.755 s; 7.499 s] (CI 99.9%), Margin = 0.372 s (5.22% of Mean)
+Skewness = 0.34, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[7.093 s ; 7.169 s) | @@@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=16, DeltaMeters=32000]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 8.435 s, StdErr = 0.007 s (0.08%), N = 3, StdDev = 0.011 s
+Min = 8.422 s, Q1 = 8.432 s, Median = 8.441 s, Q3 = 8.442 s, Max = 8.442 s
+IQR = 0.010 s, LowerFence = 8.417 s, UpperFence = 8.457 s
+ConfidenceInterval = [8.226 s; 8.645 s] (CI 99.9%), Margin = 0.210 s (2.48% of Mean)
+Skewness = -0.38, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[8.421 s ; 8.442 s) | @@@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=128, DeltaMeters=2000]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 8.613 s, StdErr = 0.007 s (0.08%), N = 3, StdDev = 0.012 s
+Min = 8.599 s, Q1 = 8.609 s, Median = 8.618 s, Q3 = 8.620 s, Max = 8.621 s
+IQR = 0.011 s, LowerFence = 8.592 s, UpperFence = 8.636 s
+ConfidenceInterval = [8.397 s; 8.828 s] (CI 99.9%), Margin = 0.215 s (2.50% of Mean)
+Skewness = -0.35, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[8.589 s ; 8.632 s) | @@@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=64, DeltaMeters=8000]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 8.742 s, StdErr = 0.004 s (0.04%), N = 3, StdDev = 0.007 s
+Min = 8.736 s, Q1 = 8.739 s, Median = 8.742 s, Q3 = 8.746 s, Max = 8.749 s
+IQR = 0.007 s, LowerFence = 8.729 s, UpperFence = 8.755 s
+ConfidenceInterval = [8.622 s; 8.862 s] (CI 99.9%), Margin = 0.120 s (1.37% of Mean)
+Skewness = 0.04, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[8.730 s ; 8.755 s) | @@@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=16, DeltaMeters=8000]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 9.148 s, StdErr = 0.130 s (1.42%), N = 3, StdDev = 0.225 s
+Min = 8.901 s, Q1 = 9.050 s, Median = 9.199 s, Q3 = 9.271 s, Max = 9.343 s
+IQR = 0.221 s, LowerFence = 8.719 s, UpperFence = 9.603 s
+ConfidenceInterval = [5.034 s; 13.261 s] (CI 99.9%), Margin = 4.114 s (44.97% of Mean)
+Skewness = -0.22, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[8.696 s ; 9.066 s) | @
+[9.066 s ; 9.548 s) | @@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=16, DeltaMeters=2000]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 9.579 s, StdErr = 0.069 s (0.72%), N = 3, StdDev = 0.119 s
+Min = 9.507 s, Q1 = 9.510 s, Median = 9.514 s, Q3 = 9.615 s, Max = 9.717 s
+IQR = 0.105 s, LowerFence = 9.353 s, UpperFence = 9.773 s
+ConfidenceInterval = [7.403 s; 11.755 s] (CI 99.9%), Margin = 2.176 s (22.72% of Mean)
+Skewness = 0.38, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[9.503 s ; 9.720 s) | @@@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=128, DeltaMeters=8000]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 11.556 s, StdErr = 0.001 s (0.01%), N = 3, StdDev = 0.002 s
+Min = 11.554 s, Q1 = 11.555 s, Median = 11.556 s, Q3 = 11.557 s, Max = 11.558 s
+IQR = 0.002 s, LowerFence = 11.552 s, UpperFence = 11.559 s
+ConfidenceInterval = [11.523 s; 11.589 s] (CI 99.9%), Margin = 0.033 s (0.28% of Mean)
+Skewness = 0.08, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[11.553 s ; 11.559 s) | @@@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Kyiv:1000, BatchSize=16, DeltaMeters=0]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 11.854 s, StdErr = 0.005 s (0.05%), N = 3, StdDev = 0.009 s
+Min = 11.848 s, Q1 = 11.849 s, Median = 11.850 s, Q3 = 11.858 s, Max = 11.865 s
+IQR = 0.008 s, LowerFence = 11.836 s, UpperFence = 11.870 s
+ConfidenceInterval = [11.682 s; 12.027 s] (CI 99.9%), Margin = 0.173 s (1.46% of Mean)
+Skewness = 0.38, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[11.848 s ; 11.866 s) | @@@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=16, DeltaMeters=32000]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 15.007 s, StdErr = 0.096 s (0.64%), N = 3, StdDev = 0.166 s
+Min = 14.895 s, Q1 = 14.911 s, Median = 14.927 s, Q3 = 15.063 s, Max = 15.198 s
+IQR = 0.151 s, LowerFence = 14.685 s, UpperFence = 15.289 s
+ConfidenceInterval = [11.977 s; 18.037 s] (CI 99.9%), Margin = 3.030 s (20.19% of Mean)
+Skewness = 0.37, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[14.744 s ; 15.349 s) | @@@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=64, DeltaMeters=32000]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 16.915 s, StdErr = 0.020 s (0.12%), N = 3, StdDev = 0.035 s
+Min = 16.885 s, Q1 = 16.895 s, Median = 16.905 s, Q3 = 16.929 s, Max = 16.953 s
+IQR = 0.034 s, LowerFence = 16.844 s, UpperFence = 16.980 s
+ConfidenceInterval = [16.276 s; 17.553 s] (CI 99.9%), Margin = 0.638 s (3.77% of Mean)
+Skewness = 0.25, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[16.854 s ; 16.985 s) | @@@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=128, DeltaMeters=32000]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 22.787 s, StdErr = 0.018 s (0.08%), N = 3, StdDev = 0.032 s
+Min = 22.751 s, Q1 = 22.777 s, Median = 22.804 s, Q3 = 22.806 s, Max = 22.808 s
+IQR = 0.028 s, LowerFence = 22.735 s, UpperFence = 22.849 s
+ConfidenceInterval = [22.205 s; 23.370 s] (CI 99.9%), Margin = 0.582 s (2.56% of Mean)
+Skewness = -0.38, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[22.750 s ; 22.808 s) | @@@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=128, DeltaMeters=0]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 1.773 m, StdErr = 0.002 m (0.11%), N = 3, StdDev = 0.003 m
+Min = 1.769 m, Q1 = 1.772 m, Median = 1.775 m, Q3 = 1.775 m, Max = 1.776 m
+IQR = 0.003 m, LowerFence = 1.767 m, UpperFence = 1.780 m
+ConfidenceInterval = [1.710 m; 1.837 m] (CI 99.9%), Margin = 0.064 m (3.60% of Mean)
+Skewness = -0.34, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[1.766 m ; 1.779 m) | @@@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=64, DeltaMeters=0]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 1.862 m, StdErr = 0.001 m (0.04%), N = 3, StdDev = 0.001 m
+Min = 1.861 m, Q1 = 1.861 m, Median = 1.862 m, Q3 = 1.863 m, Max = 1.863 m
+IQR = 0.001 m, LowerFence = 1.859 m, UpperFence = 1.865 m
+ConfidenceInterval = [1.836 m; 1.888 m] (CI 99.9%), Margin = 0.026 m (1.40% of Mean)
+Skewness = -0.12, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[1.859 m ; 1.865 m) | @@@
+---------------------------------------------------
+
+RoadMatrixGpuParametersBenchmark.GpuMatrix: Job-FEWCWF(InvocationCount=1, IterationCount=3, UnrollFactor=1, WarmupCount=1) [Case=Ukraine:100, BatchSize=16, DeltaMeters=0]
+Runtime = .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 3.747 m, StdErr = 0.001 m (0.04%), N = 3, StdDev = 0.002 m
+Min = 3.745 m, Q1 = 3.745 m, Median = 3.746 m, Q3 = 3.747 m, Max = 3.749 m
+IQR = 0.002 m, LowerFence = 3.742 m, UpperFence = 3.751 m
+ConfidenceInterval = [3.703 m; 3.790 m] (CI 99.9%), Margin = 0.043 m (1.16% of Mean)
+Skewness = 0.3, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[3.742 m ; 3.751 m) | @@@
+---------------------------------------------------
+
+// * Summary *
+
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.22621.4317/22H2/2022Update/SunValley2)
+AMD Ryzen 9 5900HS with Radeon Graphics 3.30GHz, 1 CPU, 16 logical and 8 physical cores
+.NET SDK 10.0.203
+  [Host]     : .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+  Job-FEWCWF : .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+
+InvocationCount=1  IterationCount=3  UnrollFactor=1  
+WarmupCount=1  
+
+| Method    | Case        | BatchSize | DeltaMeters | Mean      | Error    | StdDev   | Rank | Gen0      | Allocated |
+|---------- |------------ |---------- |------------ |----------:|---------:|---------:|-----:|----------:|----------:|
+| GpuMatrix | Kyiv:1000   | 64        | 2000        |   3.624 s | 0.3657 s | 0.0200 s |    1 | 1000.0000 |  68.09 MB |
+| GpuMatrix | Kyiv:1000   | 128       | 2000        |   3.794 s | 0.7098 s | 0.0389 s |    1 | 1000.0000 |  67.99 MB |
+| GpuMatrix | Kyiv:1000   | 64        | 8000        |   3.902 s | 0.0621 s | 0.0034 s |    1 | 1000.0000 |  68.01 MB |
+| GpuMatrix | Kyiv:1000   | 128       | 8000        |   4.030 s | 0.1544 s | 0.0085 s |    1 | 1000.0000 |  67.94 MB |
+| GpuMatrix | Kyiv:1000   | 16        | 8000        |   4.840 s | 0.1686 s | 0.0092 s |    2 | 1000.0000 |  68.32 MB |
+| GpuMatrix | Kyiv:1000   | 16        | 2000        |   5.182 s | 0.0269 s | 0.0015 s |    2 | 1000.0000 |   68.6 MB |
+| GpuMatrix | Kyiv:1000   | 128       | 32000       |   5.366 s | 0.3677 s | 0.0202 s |    2 | 1000.0000 |  67.93 MB |
+| GpuMatrix | Kyiv:1000   | 128       | 0           |   5.513 s | 0.1306 s | 0.0072 s |    2 | 1000.0000 |  67.92 MB |
+| GpuMatrix | Kyiv:1000   | 64        | 32000       |   5.677 s | 0.2976 s | 0.0163 s |    2 | 1000.0000 |  67.98 MB |
+| GpuMatrix | Kyiv:1000   | 64        | 0           |   6.146 s | 0.1098 s | 0.0060 s |    2 | 1000.0000 |  67.96 MB |
+| GpuMatrix | Ukraine:100 | 64        | 2000        |   7.127 s | 0.3718 s | 0.0204 s |    2 |         - | 197.34 MB |
+| GpuMatrix | Kyiv:1000   | 16        | 32000       |   8.435 s | 0.2095 s | 0.0115 s |    2 | 1000.0000 |  68.24 MB |
+| GpuMatrix | Ukraine:100 | 128       | 2000        |   8.613 s | 0.2154 s | 0.0118 s |    2 |         - | 197.21 MB |
+| GpuMatrix | Ukraine:100 | 64        | 8000        |   8.742 s | 0.1202 s | 0.0066 s |    2 |         - | 197.25 MB |
+| GpuMatrix | Ukraine:100 | 16        | 8000        |   9.148 s | 4.1136 s | 0.2255 s |    2 |         - |  197.7 MB |
+| GpuMatrix | Ukraine:100 | 16        | 2000        |   9.579 s | 2.1763 s | 0.1193 s |    2 |         - | 198.19 MB |
+| GpuMatrix | Ukraine:100 | 128       | 8000        |  11.556 s | 0.0328 s | 0.0018 s |    3 |         - | 197.12 MB |
+| GpuMatrix | Kyiv:1000   | 16        | 0           |  11.854 s | 0.1728 s | 0.0095 s |    3 | 1000.0000 |  68.16 MB |
+| GpuMatrix | Ukraine:100 | 16        | 32000       |  15.007 s | 3.0297 s | 0.1661 s |    4 |         - |  197.4 MB |
+| GpuMatrix | Ukraine:100 | 64        | 32000       |  16.915 s | 0.6382 s | 0.0350 s |    4 |         - | 197.12 MB |
+| GpuMatrix | Ukraine:100 | 128       | 32000       |  22.787 s | 0.5824 s | 0.0319 s |    5 |         - |  197.1 MB |
+| GpuMatrix | Ukraine:100 | 128       | 0           | 106.399 s | 3.8282 s | 0.2098 s |    6 |         - | 197.06 MB |
+| GpuMatrix | Ukraine:100 | 64        | 0           | 111.727 s | 1.5638 s | 0.0857 s |    6 |         - | 197.08 MB |
+| GpuMatrix | Ukraine:100 | 16        | 0           | 224.791 s | 2.6047 s | 0.1428 s |    7 |         - | 197.13 MB |
+
+// * Legends *
+  Case        : Value of the 'Case' parameter
+  BatchSize   : Value of the 'BatchSize' parameter
+  DeltaMeters : Value of the 'DeltaMeters' parameter
+  Mean        : Arithmetic mean of all measurements
+  Error       : Half of 99.9% confidence interval
+  StdDev      : Standard deviation of all measurements
+  Rank        : Relative position of current benchmark mean among all benchmarks (Arabic style)
+  Gen0        : GC Generation 0 collects per 1000 operations
+  Allocated   : Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)
+  1 s         : 1 Second (1 sec)
+
+// * Diagnostic Output - MemoryDiagnoser *
+
+
+// ***** BenchmarkRunner: End *****
+Run time: 01:21:21 (4881.21 sec), executed benchmarks: 24
+
+Global total time: 01:21:37 (4897.13 sec), executed benchmarks: 24
+// * Artifacts cleanup *
+Artifacts cleanup is finished

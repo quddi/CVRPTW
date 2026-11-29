@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>Benchmarks.Cases.RoadMatrixGpuParametersBenchmark-20261128-173357</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.22621.4317/22H2/2022Update/SunValley2)
+AMD Ryzen 9 5900HS with Radeon Graphics 3.30GHz, 1 CPU, 16 logical and 8 physical cores
+.NET SDK 10.0.203
+  [Host]     : .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+  Job-FEWCWF : .NET 10.0.7 (10.0.7, 10.0.726.21808), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>InvocationCount=1  IterationCount=3  UnrollFactor=1  
+WarmupCount=1  
+</code></pre>
+
+<table>
+<thead><tr><th>Method</th><th>Case </th><th>BatchSize</th><th>DeltaMeters</th><th>Mean</th><th>Error</th><th>StdDev</th><th>Rank</th><th>Gen0</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>GpuMatrix</td><td>Kyiv:1000</td><td>64</td><td>2000</td><td>3.624 s</td><td>0.3657 s</td><td>0.0200 s</td><td>1</td><td>1000.0000</td><td>68.09 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Kyiv:1000</td><td>128</td><td>2000</td><td>3.794 s</td><td>0.7098 s</td><td>0.0389 s</td><td>1</td><td>1000.0000</td><td>67.99 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Kyiv:1000</td><td>64</td><td>8000</td><td>3.902 s</td><td>0.0621 s</td><td>0.0034 s</td><td>1</td><td>1000.0000</td><td>68.01 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Kyiv:1000</td><td>128</td><td>8000</td><td>4.030 s</td><td>0.1544 s</td><td>0.0085 s</td><td>1</td><td>1000.0000</td><td>67.94 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Kyiv:1000</td><td>16</td><td>8000</td><td>4.840 s</td><td>0.1686 s</td><td>0.0092 s</td><td>2</td><td>1000.0000</td><td>68.32 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Kyiv:1000</td><td>16</td><td>2000</td><td>5.182 s</td><td>0.0269 s</td><td>0.0015 s</td><td>2</td><td>1000.0000</td><td>68.6 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Kyiv:1000</td><td>128</td><td>32000</td><td>5.366 s</td><td>0.3677 s</td><td>0.0202 s</td><td>2</td><td>1000.0000</td><td>67.93 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Kyiv:1000</td><td>128</td><td>0</td><td>5.513 s</td><td>0.1306 s</td><td>0.0072 s</td><td>2</td><td>1000.0000</td><td>67.92 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Kyiv:1000</td><td>64</td><td>32000</td><td>5.677 s</td><td>0.2976 s</td><td>0.0163 s</td><td>2</td><td>1000.0000</td><td>67.98 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Kyiv:1000</td><td>64</td><td>0</td><td>6.146 s</td><td>0.1098 s</td><td>0.0060 s</td><td>2</td><td>1000.0000</td><td>67.96 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Ukraine:100</td><td>64</td><td>2000</td><td>7.127 s</td><td>0.3718 s</td><td>0.0204 s</td><td>2</td><td>-</td><td>197.34 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Kyiv:1000</td><td>16</td><td>32000</td><td>8.435 s</td><td>0.2095 s</td><td>0.0115 s</td><td>2</td><td>1000.0000</td><td>68.24 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Ukraine:100</td><td>128</td><td>2000</td><td>8.613 s</td><td>0.2154 s</td><td>0.0118 s</td><td>2</td><td>-</td><td>197.21 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Ukraine:100</td><td>64</td><td>8000</td><td>8.742 s</td><td>0.1202 s</td><td>0.0066 s</td><td>2</td><td>-</td><td>197.25 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Ukraine:100</td><td>16</td><td>8000</td><td>9.148 s</td><td>4.1136 s</td><td>0.2255 s</td><td>2</td><td>-</td><td>197.7 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Ukraine:100</td><td>16</td><td>2000</td><td>9.579 s</td><td>2.1763 s</td><td>0.1193 s</td><td>2</td><td>-</td><td>198.19 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Ukraine:100</td><td>128</td><td>8000</td><td>11.556 s</td><td>0.0328 s</td><td>0.0018 s</td><td>3</td><td>-</td><td>197.12 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Kyiv:1000</td><td>16</td><td>0</td><td>11.854 s</td><td>0.1728 s</td><td>0.0095 s</td><td>3</td><td>1000.0000</td><td>68.16 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Ukraine:100</td><td>16</td><td>32000</td><td>15.007 s</td><td>3.0297 s</td><td>0.1661 s</td><td>4</td><td>-</td><td>197.4 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Ukraine:100</td><td>64</td><td>32000</td><td>16.915 s</td><td>0.6382 s</td><td>0.0350 s</td><td>4</td><td>-</td><td>197.12 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Ukraine:100</td><td>128</td><td>32000</td><td>22.787 s</td><td>0.5824 s</td><td>0.0319 s</td><td>5</td><td>-</td><td>197.1 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Ukraine:100</td><td>128</td><td>0</td><td>106.399 s</td><td>3.8282 s</td><td>0.2098 s</td><td>6</td><td>-</td><td>197.06 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Ukraine:100</td><td>64</td><td>0</td><td>111.727 s</td><td>1.5638 s</td><td>0.0857 s</td><td>6</td><td>-</td><td>197.08 MB</td>
+</tr><tr><td>GpuMatrix</td><td>Ukraine:100</td><td>16</td><td>0</td><td>224.791 s</td><td>2.6047 s</td><td>0.1428 s</td><td>7</td><td>-</td><td>197.13 MB</td>
+</tr></tbody></table>
+</body>
+</html>
